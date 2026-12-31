@@ -1,8 +1,8 @@
-#MovieApp
+# MovieApp
 
 A React application for discovering and exploring movies, powered by the [TMDB API](https://www.themoviedb.org/documentation/api).
 
-![MovieApp Hero](/hero.png)
+![MovieApp Hero](movie-app/public/hero.png)
 
 ---
 
@@ -10,6 +10,9 @@ A React application for discovering and exploring movies, powered by the [TMDB A
 
 - **Browse popular movies** - loads the most popular movies on launch, sorted by popularity
 - **Live search** - debounced search that queries TMDB as you type, with no extra button clicks needed
+- **Genre filter** - filter movies by genre with a single click
+- **Sorting** - sort results by popularity, rating, release date, or revenue
+- **Load more** - paginated browsing with a "Load More" button
 - **Trending this week** - a horizontal scrollable strip showing the top 5 trending movies of the week
 - **Movie cards** - each card shows the poster, title, star rating, original language, and release year
 - **Trailer modal** - click any movie to open a modal with:
@@ -44,7 +47,7 @@ A React application for discovering and exploring movies, powered by the [TMDB A
 
 ```bash
 # Clone the repo
-git clone https://github.com/your-username/movie-application.git
+git clone https://github.com/HIM-coder001/movie-application.git
 cd movie-application/movie-app
 
 # Install dependencies
@@ -53,7 +56,7 @@ npm install
 
 ### Environment Setup
 
-Create a `.env.local` file in the `movie-app` directory and add your TMDB Bearer token:
+Create a `.env.local` file in the `movie-app` directory (or copy `.env.example`) and add your TMDB Bearer token:
 
 ```env
 VITE_TMDB_API_KEY=your_tmdb_bearer_token_here
@@ -83,21 +86,25 @@ npm run preview
 ```
 movie-app/
 ├── public/
-│   ├── favicon.svg       # Movie reel SVG favicon
-│   ├── hero.png          # Hero image
-│   ├── hero-bg.png       # Hero background pattern
-│   ├── no-movie.png      # Fallback poster image
-│   ├── star.svg          # Star icon for ratings
-│   └── search.svg        # Search icon
+│   ├── favicon.svg           # Movie reel SVG favicon
+│   ├── hero.png              # Hero image
+│   ├── hero-bg.png           # Hero background pattern
+│   ├── logo.png              # App logo
+│   ├── no-movie.png          # Fallback poster image
+│   ├── star.svg              # Star icon for ratings
+│   └── search.svg            # Search icon
 ├── src/
 │   ├── components/
-│   │   ├── MovieCard.jsx  # Individual movie card
-│   │   ├── MovieModal.jsx # Trailer + details modal
-│   │   ├── Search.jsx     # Search input
-│   │   └── Spinner.jsx    # Loading spinner
-│   ├── App.jsx            # Root component, data fetching
-│   ├── index.css          # Global styles (Tailwind + custom)
-│   └── main.jsx           # App entry point
+│   │   ├── GenreFilter.jsx   # Genre filter pills
+│   │   ├── MovieCard.jsx     # Individual movie card
+│   │   ├── MovieModal.jsx    # Trailer + details modal
+│   │   ├── Search.jsx        # Search input
+│   │   ├── SortDropdown.jsx  # Sort order dropdown
+│   │   └── Spinner.jsx       # Loading spinner
+│   ├── App.jsx               # Root component, data fetching
+│   ├── index.css             # Global styles (Tailwind + custom)
+│   └── main.jsx              # App entry point
+├── .env.example
 └── index.html
 ```
 
@@ -109,7 +116,8 @@ This app uses the following TMDB endpoints:
 
 | Endpoint | Usage |
 |---|---|
-| `GET /discover/movie` | Default popular movies list |
+| `GET /discover/movie` | Default popular movies list, genre filter and sorting |
+| `GET /genre/movie/list` | Genre list for the filter pills |
 | `GET /search/movie` | Search results |
 | `GET /trending/movie/week` | Trending movies strip |
 | `GET /movie/{id}` | Movie details (runtime, genres) |
