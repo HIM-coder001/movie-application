@@ -31,6 +31,8 @@ const App = () => {
   const [page, setPage]                   = useState(1);
   const [totalPages, setTotalPages]       = useState(1);
 
+  const closeModal = useCallback(() => setSelectedMovie(null), []);
+
   // ── Fetch genre list once ──────────────────────────────────────────────────
   useEffect(() => {
     const fetchGenres = async () => {
@@ -236,10 +238,7 @@ const App = () => {
       </div>
 
       {selectedMovie && (
-        <MovieModal
-          movie={selectedMovie}
-          onClose={() => setSelectedMovie(null)}
-        />
+        <MovieModal movie={selectedMovie} onClose={closeModal} />
       )}
     </main>
   );

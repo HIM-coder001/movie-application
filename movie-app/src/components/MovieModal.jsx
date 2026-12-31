@@ -17,17 +17,35 @@ const MovieModal = ({ movie, onClose }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const handleKey = (e) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [onClose]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
     const fetchDetails = async () => {
       setLoading(true);
       try {
         // Fetch movie details + videos in one call
         const [detailsRes, videosRes] = await Promise.all([
-          fetch(`${API_BASE_URL}/movie/${movie.id}`, API_OPTIONS),
-          fetch(`${API_BASE_URL}/movie/${movie.id}/videos`, API_OPTIONS),
+          fetch(`${API_BASE_URL}/movie/${movie.id}`, {
+            ...API_OPTIONS,
+            signal: controller.signal,
+          }),
+          fetch(`${API_BASE_URL}/movie/${movie.id}/videos`, {
+            ...API_OPTIONS,
+            signal: controller.signal,
+          }),
         ]);
-
-        const detailsData = await detailsRes.json();
-        const videosData = await videosRes.json();
+        if (!detailsRes.ok || !videosRes.ok) {
+          throw new Error("Failed to fetch movie details");
+        }
+        const [detailsData, videosData] = await Promise.all([
+          detailsRes.json(),
+          videosRes.json(),
+        ]);
 
         setDetails(detailsData);
 
@@ -39,19 +57,17 @@ const MovieModal = ({ movie, onClose }) => {
         );
         setTrailerKey(trailer?.key || null);
       } catch (err) {
-        console.error("Error fetching movie details:", err);
+        if (err.name !== "AbortError") {
+          console.error("Error fetching movie details:", err);
+        }
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     };
 
     fetchDetails();
-
-    // Close on Escape key
-    const handleKey = (e) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [movie.id, onClose]);
+    return () => controller.abort();
+  }, [movie.id]);
 
   const backdropUrl = movie.backdrop_path
     ? `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}`
