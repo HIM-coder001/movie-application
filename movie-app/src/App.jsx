@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Search from "./components/Search";
 import MovieCard from "./components/MovieCard";
 import MovieModal from "./components/MovieModal";
@@ -20,6 +20,7 @@ const API_OPTIONS = {
 const App = () => {
   const [searchTerm, setSearchTerm]       = useState("");
   const [errorMessage, setErrorMessage]   = useState("");
+  const [loadMoreError, setLoadMoreError] = useState("");
   const [movieList, setMovieList]         = useState([]);
   const [trendingMovies, setTrendingMovies] = useState([]);
   const [genres, setGenres]               = useState([]);
@@ -32,6 +33,9 @@ const App = () => {
   const [totalPages, setTotalPages]       = useState(1);
 
   const closeModal = useCallback(() => setSelectedMovie(null), []);
+
+  const requestIdRef = useRef(0);
+  const abortControllerRef = useRef(null);
 
   // ── Fetch genre list once ──────────────────────────────────────────────────
   useEffect(() => {
@@ -66,8 +70,19 @@ const App = () => {
   // genre + sort only apply to /discover; search uses its own endpoint
   const fetchMovies = useCallback(
     async (query = "", pageNum = 1, append = false, genre = null, sort = "popularity.desc") => {
+      const requestId = ++requestIdRef.current;
+
+      // Cancel any in-flight request so stale responses can never win
+      abortControllerRef.current?.abort();
+      const controller = new AbortController();
+      abortControllerRef.current = controller;
+
       append ? setIsLoadingMore(true) : setIsLoading(true);
-      setErrorMessage("");
+      if (append) {
+        setLoadMoreError("");
+      } else {
+        setErrorMessage("");
+      }
 
       try {
         let endpoint;
@@ -78,26 +93,37 @@ const App = () => {
           endpoint = `${API_BASE_URL}/discover/movie?sort_by=${sort}&page=${pageNum}${genreParam}`;
         }
 
-        const res = await fetch(endpoint, API_OPTIONS);
+        const res = await fetch(endpoint, { ...API_OPTIONS, signal: controller.signal });
         if (!res.ok) throw new Error("Failed to fetch movies");
         const data = await res.json();
+
+        if (requestId !== requestIdRef.current) return;
 
         if (data.results?.length === 0 && !append) {
           setErrorMessage("No movies found. Try a different search term.");
           setMovieList([]);
+          setTotalPages(1);
           return;
         }
 
-        setTotalPages(Math.min(data.total_pages, 500));
+        setTotalPages(Math.min(data.total_pages ?? 1, 500));
+        setPage(pageNum);
         setMovieList((prev) =>
-          append ? [...prev, ...data.results] : data.results || []
+          append ? [...prev, ...(data.results ?? [])] : data.results || []
         );
       } catch (err) {
+        if (err.name === "AbortError" || requestId !== requestIdRef.current) return;
         console.error("Error fetching movies:", err);
-        setErrorMessage("Failed to fetch movies. Please try again later.");
+        if (append) {
+          setLoadMoreError("Failed to load more movies. Please try again.");
+        } else {
+          setErrorMessage("Failed to fetch movies. Please try again later.");
+        }
       } finally {
-        setIsLoading(false);
-        setIsLoadingMore(false);
+        if (requestId === requestIdRef.current) {
+          setIsLoading(false);
+          setIsLoadingMore(false);
+        }
       }
     },
     []
@@ -106,29 +132,22 @@ const App = () => {
   // ── Re-fetch when search / genre / sort changes ────────────────────────────
   useEffect(() => {
     const timer = setTimeout(() => {
-      setPage(1);
       fetchMovies(searchTerm, 1, false, selectedGenre, sortBy);
     }, 500);
     return () => clearTimeout(timer);
   }, [searchTerm, selectedGenre, sortBy, fetchMovies]);
 
-  // ── Genre pill handler — reset page ───────────────────────────────────────
   const handleGenreSelect = (genreId) => {
     setSelectedGenre(genreId);
-    setPage(1);
   };
 
-  // ── Sort handler — reset page ──────────────────────────────────────────────
   const handleSortChange = (value) => {
     setSortBy(value);
-    setPage(1);
   };
 
   // ── Load more ──────────────────────────────────────────────────────────────
   const handleLoadMore = () => {
-    const nextPage = page + 1;
-    setPage(nextPage);
-    fetchMovies(searchTerm, nextPage, true, selectedGenre, sortBy);
+    fetchMovies(searchTerm, page + 1, true, selectedGenre, sortBy);
   };
 
   const hasMore = page < totalPages;
@@ -213,6 +232,9 @@ const App = () => {
                 </ul>
 
                 {/* ── Load More ── */}
+                {loadMoreError && (
+                  <p className="text-red-500 text-sm text-center">{loadMoreError}</p>
+                )}
                 {hasMore && (
                   <div className="flex justify-center mt-10">
                     <button
