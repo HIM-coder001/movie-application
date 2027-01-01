@@ -44,28 +44,28 @@ const AppBar = ({
     theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-surface">
-      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-line/70 bg-surface backdrop-blur-md supports-[backdrop-filter]:bg-surface/80">
+      <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-4 gap-y-2.5 px-4 py-3 sm:flex-nowrap sm:px-6">
         <button
           type="button"
           onClick={() => onViewChange("discover")}
-          className="flex items-center gap-2 text-[15px] font-semibold tracking-tight text-ink"
+          className="flex items-center gap-2.5 rounded-lg text-[15px] font-bold tracking-tight text-ink transition hover:opacity-80"
         >
-          <img src="/logo.png" alt="" className="size-6 rounded-md" />
+          <img src="/logo.png" alt="" className="size-7 rounded-lg" />
           Sinema
         </button>
 
-        <div className="order-last w-full sm:order-none sm:w-auto sm:max-w-sm sm:flex-1">
+        <div className="order-last w-full sm:order-none sm:w-auto sm:max-w-md sm:flex-1">
           <Search searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
         </div>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-1.5">
           <button
             type="button"
             onClick={onToggleTheme}
             aria-label={themeLabel}
             title={themeLabel}
-            className="flex size-9 items-center justify-center rounded-lg text-ink-secondary transition hover:bg-surface-muted hover:text-ink"
+            className="flex size-10 items-center justify-center rounded-full text-ink-secondary transition hover:bg-surface-muted hover:text-ink"
           >
             {theme === "dark" ? THEME_ICONS.dark : THEME_ICONS.light}
           </button>
@@ -75,15 +75,15 @@ const AppBar = ({
               type="button"
               onClick={() => onViewChange("watchlist")}
               aria-current={activeView === "watchlist" ? "page" : undefined}
-              className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+              className={`flex h-10 items-center gap-2 rounded-full px-3.5 text-sm font-medium transition ${
                 activeView === "watchlist"
                   ? "bg-primary text-white"
-                  : "text-ink-secondary hover:bg-surface-muted hover:text-ink"
+                  : "border border-line bg-surface text-ink-secondary hover:border-ink-muted/50 hover:bg-surface-muted hover:text-ink"
               }`}
             >
               <svg
                 viewBox="0 0 24 24"
-                className="size-4"
+                className="size-[18px]"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.8"
