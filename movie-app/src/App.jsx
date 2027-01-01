@@ -225,6 +225,10 @@ const App = () => {
     setSortBy(value);
   };
 
+  const handleClearWatchlist = () => {
+    setBookmarkedMovies([]);
+  };
+
   // ── Load more ──────────────────────────────────────────────────────────────
   const handleLoadMore = () => {
     fetchMovies(searchTerm, page + 1, true, selectedGenre, sortBy);
@@ -252,6 +256,15 @@ const App = () => {
             <h1>{activeView === "watchlist" ? "Watchlist" : "Discover"}</h1>
             {activeView === "discover" && !searchTerm && (
               <SortDropdown value={sortBy} onChange={handleSortChange} />
+            )}
+            {activeView === "watchlist" && bookmarkedMovies.length > 0 && (
+              <button
+                type="button"
+                onClick={handleClearWatchlist}
+                className="rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:bg-surface-muted hover:text-ink"
+              >
+                Clear all
+              </button>
             )}
           </div>
 
@@ -302,9 +315,22 @@ const App = () => {
         <section className="all-movies">
           {activeView === "watchlist" ? (
             bookmarkedMovies.length === 0 ? (
-              <p className="text-ink-secondary">
-                Your watchlist is empty. Save movies while browsing to find them here.
-              </p>
+              <div className="flex flex-col items-center gap-2 rounded-xl border border-line bg-surface px-6 py-12 text-center">
+                <p className="text-base font-semibold text-ink">
+                  Nothing saved yet
+                </p>
+                <p className="max-w-sm text-sm text-ink-secondary">
+                  Save movies from Discover to keep track of what you want to
+                  watch.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setActiveView("discover")}
+                  className="mt-3 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-hover"
+                >
+                  Browse movies
+                </button>
+              </div>
             ) : filteredBookmarkedMovies.length === 0 ? (
               <p className="text-ink-secondary">
                 No saved movies match &quot;{searchTerm}&quot;.
