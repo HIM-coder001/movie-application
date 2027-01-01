@@ -64,6 +64,7 @@ const getPreferredRegion = () => {
 
 const App = () => {
   const [searchTerm, setSearchTerm]       = useState("");
+  const [debouncedSearchTerm, setDebouncedSearchTerm] = useState("");
   const [errorMessage, setErrorMessage]   = useState("");
   const [noResults, setNoResults]         = useState(false);
   const [loadMoreError, setLoadMoreError] = useState("");
@@ -232,15 +233,23 @@ const App = () => {
     []
   );
 
-  // ── Re-fetch when search / genre / sort changes ────────────────────────────
+  // Debounce typing only; genre and sort changes apply immediately
+  useEffect(() => {
+    const timer = setTimeout(
+      () => setDebouncedSearchTerm(searchTerm),
+      searchTerm ? 500 : 0
+    );
+    return () => clearTimeout(timer);
+  }, [searchTerm]);
+
+  // ── Fetch when search / genre / sort changes ───────────────────────────────
   useEffect(() => {
     if (activeView !== "discover") return undefined;
-
     const timer = setTimeout(() => {
-      fetchMovies(searchTerm, 1, false, selectedGenre, sortBy);
-    }, 500);
+      fetchMovies(debouncedSearchTerm, 1, false, selectedGenre, sortBy);
+    }, 0);
     return () => clearTimeout(timer);
-  }, [activeView, searchTerm, selectedGenre, sortBy, fetchMovies]);
+  }, [activeView, debouncedSearchTerm, selectedGenre, sortBy, fetchMovies]);
 
   const handleGenreSelect = (genreId) => {
     setSelectedGenre(genreId);
@@ -255,12 +264,12 @@ const App = () => {
   };
 
   const handleRetry = () => {
-    fetchMovies(searchTerm, 1, false, selectedGenre, sortBy);
+    fetchMovies(debouncedSearchTerm, 1, false, selectedGenre, sortBy);
   };
 
   // ── Load more ──────────────────────────────────────────────────────────────
   const handleLoadMore = () => {
-    fetchMovies(searchTerm, page + 1, true, selectedGenre, sortBy);
+    fetchMovies(debouncedSearchTerm, page + 1, true, selectedGenre, sortBy);
   };
 
   const hasMore = page < totalPages;
@@ -390,7 +399,7 @@ const App = () => {
         )}
 
         {/* ── Discover / Watchlist ── */}
-        <section className="all-movies">
+        <section className="all-movies" aria-busy={isLoading}>
           {activeView === "watchlist" ? (
             bookmarkedMovies.length === 0 ? (
               <div className="flex flex-col items-center gap-2 rounded-xl border border-line bg-surface px-6 py-12 text-center">
