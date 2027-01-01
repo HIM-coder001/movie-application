@@ -314,6 +314,46 @@ const App = () => {
           </section>
         )}
 
+        {/* ── Trending ── */}
+        {activeView === "discover" && !searchTerm && trendingMovies.length > 0 && (
+          <section className="trending">
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+                Trending this week
+              </h2>
+              <span className="text-xs font-medium text-ink-secondary sm:text-sm">
+                Top 5
+              </span>
+            </div>
+            <ul>
+              {trendingMovies.map((movie, index) => (
+                <li key={movie.id}>
+                  <button
+                    type="button"
+                    className="trending-item"
+                    onClick={() => setSelectedMovie(movie)}
+                  >
+                    <span className="trending-rank" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    <img
+                      className="trending-poster"
+                      src={
+                        movie.poster_path
+                          ? `https://image.tmdb.org/t/p/w200${movie.poster_path}`
+                          : "/no-movie.png"
+                      }
+                      alt={movie.title}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* ── Page header ── */}
         {activeView === "watchlist" ? (
           <section className="flex flex-col gap-4 rounded-xl bg-primary-soft px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-8">
@@ -355,46 +395,6 @@ const App = () => {
               />
             )}
           </div>
-        )}
-
-        {/* ── Trending ── */}
-        {activeView === "discover" && !searchTerm && trendingMovies.length > 0 && (
-          <section className="trending">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
-                Trending this week
-              </h2>
-              <span className="text-xs font-medium text-ink-secondary sm:text-sm">
-                Top 5
-              </span>
-            </div>
-            <ul>
-              {trendingMovies.map((movie, index) => (
-                <li key={movie.id}>
-                  <button
-                    type="button"
-                    className="trending-item"
-                    onClick={() => setSelectedMovie(movie)}
-                  >
-                    <span className="trending-rank" aria-hidden="true">
-                      {index + 1}
-                    </span>
-                    <img
-                      className="trending-poster"
-                      src={
-                        movie.poster_path
-                          ? `https://image.tmdb.org/t/p/w200${movie.poster_path}`
-                          : "/no-movie.png"
-                      }
-                      alt={movie.title}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>
         )}
 
         {/* ── Discover / Watchlist ── */}
