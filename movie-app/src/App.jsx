@@ -4,7 +4,6 @@ import MovieCard from "./components/MovieCard";
 import MovieModal from "./components/MovieModal";
 import GenreFilter from "./components/GenreFilter";
 import SortDropdown from "./components/SortDropdown";
-import Spinner from "./components/Spinner";
 
 const API_BASE_URL = "https://api.themoviedb.org/3";
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
@@ -52,6 +51,7 @@ const getPreferredRegion = () => {
 const App = () => {
   const [searchTerm, setSearchTerm]       = useState("");
   const [errorMessage, setErrorMessage]   = useState("");
+  const [noResults, setNoResults]         = useState(false);
   const [loadMoreError, setLoadMoreError] = useState("");
   const [movieList, setMovieList]         = useState([]);
   const [trendingMovies, setTrendingMovies] = useState([]);
@@ -158,6 +158,7 @@ const App = () => {
         setLoadMoreError("");
       } else {
         setErrorMessage("");
+        setNoResults(false);
       }
 
       try {
@@ -176,7 +177,7 @@ const App = () => {
         if (requestId !== requestIdRef.current) return;
 
         if (data.results?.length === 0 && !append) {
-          setErrorMessage("No movies found. Try a different search term.");
+          setNoResults(true);
           setMovieList([]);
           setTotalPages(1);
           setTotalResults(0);
@@ -227,6 +228,10 @@ const App = () => {
 
   const handleClearWatchlist = () => {
     setBookmarkedMovies([]);
+  };
+
+  const handleRetry = () => {
+    fetchMovies(searchTerm, 1, false, selectedGenre, sortBy);
   };
 
   // ── Load more ──────────────────────────────────────────────────────────────
@@ -350,11 +355,59 @@ const App = () => {
               </ul>
             )
           ) : isLoading ? (
-            <div className="flex justify-center py-16">
-              <Spinner />
+            <div role="status">
+              <span className="sr-only">Loading movies</span>
+              <ul aria-hidden="true">
+                {Array.from({ length: 12 }).map((_, index) => (
+                  <li
+                    key={index}
+                    className="animate-pulse motion-reduce:animate-none"
+                  >
+                    <div className="aspect-[2/3] w-full rounded-lg bg-surface-muted" />
+                    <div className="mt-2.5 h-4 w-3/4 rounded-md bg-surface-muted" />
+                    <div className="mt-1.5 h-3.5 w-1/2 rounded-md bg-surface-muted" />
+                  </li>
+                ))}
+              </ul>
             </div>
           ) : errorMessage ? (
-            <p className="text-danger">{errorMessage}</p>
+            <div className="flex flex-col items-center gap-2 rounded-xl border border-line bg-surface px-6 py-12 text-center">
+              <p className="text-base font-semibold text-ink">
+                Couldn&apos;t load movies
+              </p>
+              <p className="max-w-sm text-sm text-ink-secondary">
+                {errorMessage}
+              </p>
+              <button
+                type="button"
+                onClick={handleRetry}
+                className="mt-3 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-hover"
+              >
+                Try again
+              </button>
+            </div>
+          ) : noResults ? (
+            <div className="flex flex-col items-center gap-2 rounded-xl border border-line bg-surface px-6 py-12 text-center">
+              <p className="text-base font-semibold text-ink">
+                No movies found
+              </p>
+              <p className="max-w-sm text-sm text-ink-secondary">
+                {searchTerm
+                  ? `Nothing matched “${searchTerm}”. Try a different title.`
+                  : "No movies match the current filters."}
+              </p>
+              <button
+                type="button"
+                onClick={
+                  searchTerm
+                    ? () => setSearchTerm("")
+                    : () => setSelectedGenre(null)
+                }
+                className="mt-3 rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-hover"
+              >
+                {searchTerm ? "Clear search" : "Clear filters"}
+              </button>
+            </div>
           ) : (
             <>
               {movieList.length > 0 && (
@@ -412,6 +465,7 @@ const App = () => {
               {hasMore && (
                 <div className="flex justify-center">
                   <button
+                    type="button"
                     onClick={handleLoadMore}
                     disabled={isLoadingMore}
                     className="flex items-center gap-2 rounded-lg border border-line bg-surface px-6 py-2.5 text-sm font-semibold text-ink transition hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-60"
