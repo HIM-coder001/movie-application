@@ -14,6 +14,7 @@ A React application for discovering and exploring movies, powered by the [TMDB A
 - **Trending this week** - a horizontal scrollable strip of the top 5 trending movies of the week; click one to open its details
 - **Movie cards** - a poster-first card showing the title, star rating, and release year; the whole card is keyboard accessible
 - **Results count** - shows the visible range and total results, with a quick clear link during search
+- **Loading, error, and empty states** - skeleton cards while loading, a retry card when requests fail, and an empty state with a "Clear search" action
 - **My Watchlist** - save movies from cards or the details modal, with a "Clear all" action and an empty state; saved movies persist in this browser
 - **Where to Watch** - see streaming, free, rental, and purchase providers by region, with a link to viewing options
 - **Trailer modal** - click any movie to open a modal with:
@@ -97,8 +98,7 @@ movie-app/
 │   │   ├── MovieCard.jsx     # Individual movie card
 │   │   ├── MovieModal.jsx    # Trailer + details modal
 │   │   ├── Search.jsx        # Search input
-│   │   ├── SortDropdown.jsx  # Sort order dropdown
-│   │   └── Spinner.jsx       # Loading spinner
+│   │   └── SortDropdown.jsx  # Sort order dropdown
 │   ├── App.jsx               # Root component, data fetching
 │   ├── index.css             # Global styles (Tailwind + custom)
 │   └── main.jsx              # App entry point
