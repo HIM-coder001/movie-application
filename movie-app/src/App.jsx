@@ -278,32 +278,47 @@ const App = () => {
         )}
 
         {/* ── Page header ── */}
-        <div className="flex flex-col gap-4">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <h1>{activeView === "watchlist" ? "Watchlist" : "Discover"}</h1>
-            {activeView === "discover" && !searchTerm && (
-              <SortDropdown value={sortBy} onChange={handleSortChange} />
-            )}
-            {activeView === "watchlist" && bookmarkedMovies.length > 0 && (
+        {activeView === "watchlist" ? (
+          <section className="flex flex-col gap-4 rounded-xl bg-primary-soft px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:px-8">
+            <div>
+              <h1>Watchlist</h1>
+              <p className="mt-1.5 text-sm text-ink-secondary">
+                {bookmarkedMovies.length === 0
+                  ? "Movies you save while browsing appear here."
+                  : `${bookmarkedMovies.length} saved ${
+                      bookmarkedMovies.length === 1 ? "movie" : "movies"
+                    } — stored in this browser.`}
+              </p>
+            </div>
+            {bookmarkedMovies.length > 0 && (
               <button
                 type="button"
                 onClick={handleClearWatchlist}
-                className="rounded-lg border border-line bg-surface px-3 py-1.5 text-sm font-medium text-ink-secondary transition hover:bg-surface-muted hover:text-ink"
+                className="self-start rounded-lg border border-line bg-surface px-4 py-2 text-sm font-medium text-ink-secondary transition hover:bg-surface-muted hover:text-ink sm:self-auto"
               >
                 Clear all
               </button>
             )}
-          </div>
+          </section>
+        ) : (
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h1>Discover</h1>
+              {!searchTerm && (
+                <SortDropdown value={sortBy} onChange={handleSortChange} />
+              )}
+            </div>
 
-          {/* Genre pills (hidden during search) */}
-          {activeView === "discover" && !searchTerm && genres.length > 0 && (
-            <GenreFilter
-              genres={genres}
-              selectedGenre={selectedGenre}
-              onSelect={handleGenreSelect}
-            />
-          )}
-        </div>
+            {/* Genre pills (hidden during search) */}
+            {!searchTerm && genres.length > 0 && (
+              <GenreFilter
+                genres={genres}
+                selectedGenre={selectedGenre}
+                onSelect={handleGenreSelect}
+              />
+            )}
+          </div>
+        )}
 
         {/* ── Trending ── */}
         {activeView === "discover" && !searchTerm && trendingMovies.length > 0 && (
