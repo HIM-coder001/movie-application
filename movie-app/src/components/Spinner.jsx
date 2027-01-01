@@ -1,5 +1,9 @@
-import { Spinner } from "flowbite-react";
+const Spinner = () => (
+  <div
+    role="status"
+    aria-label="Loading movies"
+    className="size-8 animate-spin rounded-full border-2 border-line border-t-ink"
+  />
+);
 
-export function Component() {
-  return <Spinner className="w-8 h-8 text-gray-200 animate-spin dark:text-gray-600 fill-indigo-600" aria-label="Default status example" />;
-}
+export default Spinner;
