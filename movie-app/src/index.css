@@ -55,23 +55,19 @@
     @apply flex flex-col gap-4;
 
     & ul {
-      @apply flex w-full flex-row gap-4 overflow-x-auto hide-scrollbar;
-    }
-
-    & li {
-      @apply shrink-0;
+      @apply grid w-full grid-cols-5 gap-2 sm:gap-4;
     }
 
     & .trending-item {
-      @apply flex flex-row items-end gap-1.5 rounded-lg;
+      @apply flex w-full flex-col items-start gap-1 rounded-lg text-left;
     }
 
     & .trending-rank {
-      @apply pb-0.5 text-xs font-semibold text-ink-secondary tabular-nums;
+      @apply text-xs font-semibold text-ink-secondary tabular-nums;
     }
 
     & .trending-poster {
-      @apply aspect-[2/3] w-24 rounded-lg bg-surface-muted object-cover transition-opacity sm:w-28;
+      @apply aspect-[2/3] w-full rounded-lg bg-surface-muted object-cover transition-opacity;
     }
 
     & .trending-item:hover .trending-poster {
