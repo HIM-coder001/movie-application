@@ -7,9 +7,10 @@ const AppBar = ({ searchTerm, setSearchTerm, activeView, onViewChange, watchlist
         <button
           type="button"
           onClick={() => onViewChange("discover")}
-          className="text-[15px] font-semibold tracking-tight text-ink"
+          className="flex items-center gap-2 text-[15px] font-semibold tracking-tight text-ink"
         >
-          MovieApp
+          <img src="/logo.png" alt="" className="size-6 rounded-md" />
+          Sinema
         </button>
 
         <div className="order-last w-full sm:order-none sm:w-auto sm:max-w-sm sm:flex-1">

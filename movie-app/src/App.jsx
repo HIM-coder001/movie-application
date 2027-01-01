@@ -16,8 +16,8 @@ const API_OPTIONS = {
   },
 };
 
-const WATCHLIST_STORAGE_KEY = "movie-app-watchlist";
-const REGION_STORAGE_KEY = "movie-app-region";
+const WATCHLIST_STORAGE_KEY = "sinema-watchlist";
+const REGION_STORAGE_KEY = "sinema-region";
 
 const getSavedMovies = () => {
   try {
@@ -255,6 +255,28 @@ const App = () => {
       />
 
       <div className="wrapper">
+        {/* ── Hero ── */}
+        {activeView === "discover" && !searchTerm && (
+          <section className="flex flex-col items-center gap-4 rounded-xl bg-primary-soft px-6 py-6 sm:flex-row sm:justify-between sm:gap-8 sm:px-8">
+            <div className="max-w-md text-center sm:text-left">
+              <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+                Find your next movie night
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                Browse what&apos;s popular, filter by genre, and see where to
+                stream it. Save anything to your watchlist.
+              </p>
+            </div>
+            <img
+              src="/hero.png"
+              alt=""
+              width="943"
+              height="564"
+              className="h-32 w-auto shrink-0 sm:h-40"
+            />
+          </section>
+        )}
+
         {/* ── Page header ── */}
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
