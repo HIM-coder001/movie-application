@@ -95,19 +95,14 @@
   }
 
   .hero-stage {
-    --hero-beam-a: rgba(30, 58, 138, 0.38);
-    --hero-beam-b: rgba(29, 78, 216, 0.3);
-    --hero-beam-c: rgba(30, 64, 175, 0.3);
-    --hero-beam-blend: multiply;
+    --hero-beam-a: rgba(59, 130, 246, 0.5);
+    --hero-beam-b: rgba(37, 99, 235, 0.55);
+    --hero-beam-c: rgba(96, 165, 250, 0.35);
 
     @apply relative isolate flex flex-col items-center gap-4 overflow-hidden rounded-xl px-4 py-6 sm:gap-6 sm:px-8 sm:py-8;
-  }
-
-  .dark .hero-stage {
-    --hero-beam-a: rgba(59, 130, 246, 0.32);
-    --hero-beam-b: rgba(37, 99, 235, 0.34);
-    --hero-beam-c: rgba(96, 165, 250, 0.2);
-    --hero-beam-blend: screen;
+    background:
+      radial-gradient(80% 60% at 50% 0%, rgba(37, 99, 235, 0.22), transparent 62%),
+      linear-gradient(180deg, #0a1526 0%, #0b1c33 55%, #081221 100%);
   }
 
   .hero-stage .hero-beam {
@@ -118,7 +113,7 @@
     transform-origin: 50% 0;
     clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
     filter: blur(12px);
-    mix-blend-mode: var(--hero-beam-blend);
+    mix-blend-mode: screen;
     pointer-events: none;
     will-change: transform;
   }

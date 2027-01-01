@@ -307,10 +307,10 @@ const App = () => {
               className="relative block h-auto w-full max-w-[943px]"
             />
             <div className="relative max-w-md text-center">
-              <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+              <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
                 Find your next movie night
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+              <p className="mt-2 text-sm leading-relaxed text-zinc-300">
                 Browse what&apos;s popular, filter by genre, and see where to
                 stream it. Save anything to your watchlist.
               </p>
