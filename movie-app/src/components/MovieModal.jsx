@@ -59,7 +59,9 @@ const MovieModal = ({
   useEffect(() => {
     const previouslyFocused = document.activeElement;
     const { overflow } = document.body.style;
+    const rootOverflow = document.documentElement.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
     dialogRef.current?.focus();
 
     const handleKeyDown = (e) => {
@@ -90,6 +92,7 @@ const MovieModal = ({
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.body.style.overflow = overflow;
+      document.documentElement.style.overflow = rootOverflow;
       previouslyFocused?.focus?.();
     };
   }, []);
