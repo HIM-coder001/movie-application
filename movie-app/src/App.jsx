@@ -285,23 +285,25 @@ const App = () => {
       <div className="wrapper">
         {/* ── Hero ── */}
         {activeView === "discover" && !searchTerm && (
-          <section className="flex flex-col items-center gap-4 rounded-xl bg-primary-soft px-6 py-6 sm:flex-row sm:justify-between sm:gap-8 sm:px-8">
-            <div className="max-w-md text-center sm:text-left">
-              <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+          <section className="relative h-64 overflow-hidden rounded-xl bg-[#0c3139] sm:h-[340px] lg:h-[380px]">
+            <img
+              src="/hero-bg.jpg"
+              alt=""
+              width="2000"
+              height="844"
+              fetchPriority="high"
+              className="absolute inset-0 size-full object-cover object-[70%_46%]"
+            />
+            <div className="absolute inset-0 bg-linear-to-t from-[#08262d]/95 via-[#08262d]/65 to-[#08262d]/15 sm:bg-linear-to-r sm:from-[#08262d]/95 sm:via-[#08262d]/45 sm:to-transparent" />
+            <div className="relative flex h-full flex-col justify-end gap-2 px-6 py-8 sm:justify-center sm:gap-3 sm:px-10">
+              <h2 className="max-w-md text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                 Find your next movie night
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+              <p className="max-w-md text-sm leading-relaxed text-white/85">
                 Browse what&apos;s popular, filter by genre, and see where to
                 stream it. Save anything to your watchlist.
               </p>
             </div>
-            <img
-              src="/hero.png"
-              alt=""
-              width="943"
-              height="564"
-              className="h-32 w-auto shrink-0 sm:h-40"
-            />
           </section>
         )}
 
