@@ -23,7 +23,7 @@ Sinema (Swahili for *cinema*) is a React application for discovering and explori
   - Runtime, genres, and overview in a single meta line
   - Regional provider availability as logo chips, with a link to viewing options
   - Accessible dialog: focus trap, Escape to close, focus restored on close, background scroll locked
-- **Hero banner** - the poster collage shown in full at its native size over an animated stage-light backdrop with slowly swinging spotlight beams (paused for reduced motion), with the tagline centered underneath
+- **Hero banner** - the poster collage shown in full at its native size with animated deep-blue stage lights sweeping behind it (paused for reduced motion), and the tagline centered underneath
 - **Movie reel favicon** - custom SVG favicon matching the app's color scheme
 
 ---
