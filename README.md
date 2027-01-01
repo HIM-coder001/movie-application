@@ -1,6 +1,6 @@
-# MovieApp
+# Sinema
 
-A React application for discovering and exploring movies, powered by the [TMDB API](https://www.themoviedb.org/documentation/api).
+Sinema (Swahili for *cinema*) is a React application for discovering and exploring movies, powered by the [TMDB API](https://www.themoviedb.org/documentation/api).
 
 ---
 
@@ -87,7 +87,9 @@ npm run preview
 ```
 movie-app/
 ├── public/
-│   ├── favicon.svg           # Movie reel SVG favicon
+│   ├── favicon.svg           # Sinema ticket SVG favicon
+│   ├── hero.png              # Hero poster collage
+│   ├── logo.png              # Sinema app icon
 │   ├── no-movie.png          # Fallback poster image
 │   ├── star.svg              # Star icon for ratings
 │   └── search.svg            # Search icon
