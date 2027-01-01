@@ -294,23 +294,25 @@ const App = () => {
       <div className="wrapper">
         {/* ── Hero ── */}
         {activeView === "discover" && !searchTerm && (
-          <section className="flex flex-col items-center gap-4 rounded-xl bg-primary-soft px-6 py-6 sm:flex-row sm:justify-between sm:gap-8 sm:px-8">
-            <div className="max-w-md text-center sm:text-left">
-              <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
-                Find your next movie night
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
-                Browse what&apos;s popular, filter by genre, and see where to
-                stream it. Save anything to your watchlist.
-              </p>
-            </div>
+          <section className="relative overflow-hidden rounded-xl bg-primary-soft">
             <img
               src="/hero.png"
               alt=""
               width="943"
               height="564"
-              className="h-32 w-auto shrink-0 sm:h-40"
+              fetchPriority="high"
+              className="absolute inset-0 size-full object-cover object-[center_35%]"
             />
+            <div className="absolute inset-0 bg-linear-to-r from-primary-soft via-primary-soft/90 to-primary-soft/65 sm:via-primary-soft/75 sm:to-transparent" />
+            <div className="relative flex min-h-56 flex-col justify-center gap-2 px-6 py-8 sm:min-h-[300px] sm:gap-3 sm:px-10 lg:min-h-[340px]">
+              <h2 className="max-w-md text-2xl font-semibold tracking-tight text-ink sm:text-[28px] lg:text-3xl">
+                Find your next movie night
+              </h2>
+              <p className="max-w-md text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+                Browse what&apos;s popular, filter by genre, and see where to
+                stream it. Save anything to your watchlist.
+              </p>
+            </div>
           </section>
         )}
 
