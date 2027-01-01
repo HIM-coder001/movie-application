@@ -15,7 +15,7 @@ Sinema (Swahili for *cinema*) is a React application for discovering and explori
 - **Movie cards** - a poster-first card showing the title, star rating, and release year; the whole card is keyboard accessible
 - **Results count** - shows the visible range and total results, with a quick clear link during search
 - **Loading, error, and empty states** - skeleton cards while loading (including while genre, sort, or search filters are applying), a retry card when requests fail, and an empty state with a "Clear search" action
-- **My Watchlist** - save movies from cards or the details modal, with a "Clear all" action, a saved-count header, and an empty state; saved movies persist in this browser
+- **My Watchlist** - save movies from cards or the details modal; reach it from the bookmark icon link with a live count at the far right of the app bar, with a "Clear all" action, a saved-count header, and an empty state; saved movies persist in this browser
 - **Dark theme** - toggle between light and dark in the app bar; the choice is saved in this browser and otherwise follows your system preference
 - **Where to Watch** - see streaming, free, rental, and purchase providers by region, with a link to viewing options
 - **Trailer modal** - click any movie to open a modal with:
@@ -23,7 +23,7 @@ Sinema (Swahili for *cinema*) is a React application for discovering and explori
   - Runtime, genres, and overview in a single meta line
   - Regional provider availability as logo chips, with a link to viewing options
   - Accessible dialog: focus trap, Escape to close, focus restored on close, background scroll locked
-- **Hero banner** - the poster collage sits behind the tagline as a faded backdrop on the teal band, blending into the text side with a gradient mask
+- **Hero banner** - a soft teal band with the tagline on the left and the poster collage alongside on the right
 - **Movie reel favicon** - custom SVG favicon matching the app's color scheme
 
 ---
