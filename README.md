@@ -11,10 +11,10 @@ Sinema (Swahili for *cinema*) is a React application for discovering and explori
 - **Genre filter** - filter movies by genre with a single click
 - **Sorting** - sort results by popularity, rating, release date, or revenue
 - **Load more** - paginated browsing with a "Load More" button
-- **Trending this week** - a full-width row of the top 5 trending movies of the week, edge to edge; click one to open its details
+- **Trending this week** - a standout card holding the top 5 trending movies of the week, edge to edge, with a large heading; click one to open its details
 - **Movie cards** - a poster-first card showing the title, star rating, and release year; the whole card is keyboard accessible
 - **Results count** - shows the visible range and total results, with a quick clear link during search
-- **Loading, error, and empty states** - skeleton cards while loading, a retry card when requests fail, and an empty state with a "Clear search" action
+- **Loading, error, and empty states** - skeleton cards while loading (including while genre, sort, or search filters are applying), a retry card when requests fail, and an empty state with a "Clear search" action
 - **My Watchlist** - save movies from cards or the details modal, with a "Clear all" action, a saved-count header, and an empty state; saved movies persist in this browser
 - **Dark theme** - toggle between light and dark in the app bar; the choice is saved in this browser and otherwise follows your system preference
 - **Where to Watch** - see streaming, free, rental, and purchase providers by region, with a link to viewing options
@@ -23,7 +23,7 @@ Sinema (Swahili for *cinema*) is a React application for discovering and explori
   - Runtime, genres, and overview in a single meta line
   - Regional provider availability as logo chips, with a link to viewing options
   - Accessible dialog: focus trap, Escape to close, focus restored on close, background scroll locked
-- **Hero banner** - a wide cinematic backdrop with the tagline on top and a scrim that keeps the text legible on every screen size
+- **Hero banner** - the poster collage sits behind the tagline as a faded backdrop on the teal band, blending into the text side with a gradient mask
 - **Movie reel favicon** - custom SVG favicon matching the app's color scheme
 
 ---
@@ -90,7 +90,7 @@ npm run preview
 movie-app/
 ├── public/
 │   ├── favicon.svg           # Sinema ticket SVG favicon
-│   ├── hero-bg.jpg           # Hero backdrop with poster art
+│   ├── hero.png              # Hero backdrop poster collage
 │   ├── logo.png              # Sinema app icon
 │   ├── no-movie.png          # Fallback poster image
 │   ├── star.svg              # Star icon for ratings
