@@ -352,7 +352,14 @@ const App = () => {
         {/* ── Trending ── */}
         {activeView === "discover" && !searchTerm && trendingMovies.length > 0 && (
           <section className="trending">
-            <h2>Trending this week</h2>
+            <div className="flex items-baseline justify-between gap-4">
+              <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+                Trending this week
+              </h2>
+              <span className="text-xs font-medium text-ink-secondary sm:text-sm">
+                Top 5
+              </span>
+            </div>
             <ul>
               {trendingMovies.map((movie, index) => (
                 <li key={movie.id}>

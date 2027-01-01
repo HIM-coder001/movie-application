@@ -71,18 +71,18 @@
   }
 
   .trending {
-    @apply flex flex-col gap-4;
+    @apply flex flex-col gap-4 rounded-xl border border-line bg-surface p-4 sm:gap-5 sm:p-5;
 
     & ul {
       @apply grid w-full grid-cols-5 gap-2 sm:gap-4;
     }
 
     & .trending-item {
-      @apply flex w-full flex-col items-start gap-1 rounded-lg text-left;
+      @apply flex w-full flex-col items-start gap-1.5 rounded-lg text-left;
     }
 
     & .trending-rank {
-      @apply text-xs font-semibold text-ink-secondary tabular-nums;
+      @apply text-sm font-bold text-ink-secondary tabular-nums sm:text-base;
     }
 
     & .trending-poster {
