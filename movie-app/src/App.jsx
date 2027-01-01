@@ -285,25 +285,24 @@ const App = () => {
       <div className="wrapper">
         {/* ── Hero ── */}
         {activeView === "discover" && !searchTerm && (
-          <section className="relative h-64 overflow-hidden rounded-xl bg-[#0c3139] sm:h-[340px] lg:h-[380px]">
-            <img
-              src="/hero-bg.jpg"
-              alt=""
-              width="2000"
-              height="844"
-              fetchPriority="high"
-              className="absolute inset-0 size-full object-cover object-[70%_46%]"
-            />
-            <div className="absolute inset-0 bg-linear-to-t from-[#08262d]/95 via-[#08262d]/65 to-[#08262d]/15 sm:bg-linear-to-r sm:from-[#08262d]/95 sm:via-[#08262d]/45 sm:to-transparent" />
-            <div className="relative flex h-full flex-col justify-end gap-2 px-6 py-8 sm:justify-center sm:gap-3 sm:px-10">
-              <h2 className="max-w-md text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          <section className="relative overflow-hidden rounded-xl bg-primary-soft">
+            <div className="relative z-10 flex flex-col gap-2 px-6 pt-7 pb-3 sm:min-h-[272px] sm:justify-center sm:gap-3 sm:py-10 sm:pr-[52%] sm:pl-10 lg:min-h-[304px] lg:pr-[48%] lg:pl-12">
+              <h2 className="max-w-md text-2xl font-semibold tracking-tight text-ink sm:text-[28px] lg:text-[32px]">
                 Find your next movie night
               </h2>
-              <p className="max-w-md text-sm leading-relaxed text-white/85">
+              <p className="max-w-md text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
                 Browse what&apos;s popular, filter by genre, and see where to
                 stream it. Save anything to your watchlist.
               </p>
             </div>
+            <img
+              src="/hero.png"
+              alt=""
+              width="943"
+              height="564"
+              fetchPriority="high"
+              className="pointer-events-none ml-auto block h-36 w-auto max-w-[80%] object-contain object-right-bottom pe-5 pb-3 select-none sm:absolute sm:top-1/2 sm:right-[-20%] sm:h-[105%] sm:max-w-none sm:-translate-y-1/2 sm:pe-0 sm:pb-0 sm:[-webkit-mask-image:linear-gradient(to_left,black_60%,transparent)] sm:[mask-image:linear-gradient(to_left,black_60%,transparent)] lg:right-[-3%] lg:h-[112%]"
+            />
           </section>
         )}
 
