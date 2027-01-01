@@ -199,14 +199,16 @@ const MovieModal = ({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-xl bg-surface shadow-lg outline-none"
+        className={`relative max-h-[90vh] w-full overflow-y-auto rounded-xl bg-surface shadow-lg outline-none ${
+          isPlaying ? "max-w-6xl" : "max-w-4xl"
+        }`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 flex size-9 items-center justify-center rounded-full border border-line bg-surface/90 text-ink transition hover:bg-surface"
+          className="absolute top-4 right-4 z-20 flex size-9 items-center justify-center rounded-full border border-line bg-surface/90 text-ink transition hover:bg-surface"
           aria-label="Close"
         >
           <svg
@@ -247,13 +249,15 @@ const MovieModal = ({
               className={
                 isPlaying
                   ? "flex flex-col"
-                  : "grid gap-6 p-4 sm:p-6 md:grid-cols-2 md:gap-8"
+                  : "flex flex-col gap-6 p-4 sm:p-6 md:grid md:grid-cols-2 md:gap-8"
               }
             >
-              {/* Trailer / backdrop */}
+              {/* Trailer / backdrop — pinned to the top while details scroll on phones */}
               <div
-                className={`relative aspect-video w-full overflow-hidden bg-surface-muted ${
-                  isPlaying ? "" : "rounded-lg"
+                className={`relative aspect-video w-full overflow-hidden bg-surface-muted max-sm:sticky max-sm:top-0 max-sm:z-10 ${
+                  isPlaying
+                    ? ""
+                    : "rounded-lg max-sm:-mx-4 max-sm:-mt-4 max-sm:rounded-none max-sm:border-b max-sm:border-line"
                 }`}
               >
                 {isPlaying ? (
@@ -303,7 +307,9 @@ const MovieModal = ({
               {/* Info */}
               <div
                 className={`flex flex-col gap-5 ${
-                  isPlaying ? "p-4 sm:p-6" : ""
+                  isPlaying
+                    ? "p-4 sm:p-6 md:grid md:grid-cols-2 md:items-start md:gap-8"
+                    : ""
                 }`}
               >
                 <div>
