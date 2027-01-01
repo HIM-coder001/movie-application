@@ -294,12 +294,12 @@ const App = () => {
       <div className="wrapper">
         {/* ── Hero ── */}
         {activeView === "discover" && !searchTerm && (
-          <section className="relative overflow-hidden rounded-xl bg-primary-soft">
-            <div className="relative z-10 flex flex-col gap-2 px-6 pt-7 pb-3 sm:min-h-[272px] sm:justify-center sm:gap-3 sm:py-10 sm:pr-[52%] sm:pl-10 lg:min-h-[304px] lg:pr-[48%] lg:pl-12">
-              <h2 className="max-w-md text-2xl font-semibold tracking-tight text-ink sm:text-[28px] lg:text-[32px]">
+          <section className="flex flex-col items-center gap-4 rounded-xl bg-primary-soft px-6 py-6 sm:flex-row sm:justify-between sm:gap-8 sm:px-8">
+            <div className="max-w-md text-center sm:text-left">
+              <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
                 Find your next movie night
               </h2>
-              <p className="max-w-md text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                 Browse what&apos;s popular, filter by genre, and see where to
                 stream it. Save anything to your watchlist.
               </p>
@@ -309,8 +309,7 @@ const App = () => {
               alt=""
               width="943"
               height="564"
-              fetchPriority="high"
-              className="pointer-events-none ml-auto block h-36 w-auto max-w-[80%] object-contain object-right-bottom pe-5 pb-3 select-none sm:absolute sm:top-1/2 sm:right-[-20%] sm:h-[105%] sm:max-w-none sm:-translate-y-1/2 sm:pe-0 sm:pb-0 sm:[-webkit-mask-image:linear-gradient(to_left,black_60%,transparent)] sm:[mask-image:linear-gradient(to_left,black_60%,transparent)] lg:right-[-3%] lg:h-[112%]"
+              className="h-32 w-auto shrink-0 sm:h-40"
             />
           </section>
         )}
