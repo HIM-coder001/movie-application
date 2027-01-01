@@ -199,8 +199,8 @@ const MovieModal = ({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`relative max-h-[90vh] w-full overflow-y-auto rounded-xl bg-surface shadow-lg outline-none ${
-          isPlaying ? "max-w-6xl" : "max-w-4xl"
+        className={`relative hide-scrollbar max-h-[90vh] w-full overflow-y-auto rounded-xl bg-surface shadow-lg outline-none ${
+          isPlaying ? "max-w-5xl" : "max-w-4xl"
         }`}
         onClick={(e) => e.stopPropagation()}
       >
