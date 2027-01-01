@@ -6,8 +6,8 @@ const GenreFilter = ({ genres, selectedGenre, onSelect }) => {
         onClick={() => onSelect(null)}
         className={`px-4 py-1.5 rounded-full text-sm font-medium transition
           ${selectedGenre === null
-            ? "bg-[#AB8BFF] text-[#030014]"
-            : "bg-light-100/10 text-light-200 hover:bg-light-100/20"
+            ? "bg-primary text-white"
+            : "border border-line bg-surface text-ink-secondary hover:bg-surface-muted hover:text-ink"
           }`}
       >
         All
@@ -19,8 +19,8 @@ const GenreFilter = ({ genres, selectedGenre, onSelect }) => {
           onClick={() => onSelect(genre.id === selectedGenre ? null : genre.id)}
           className={`px-4 py-1.5 rounded-full text-sm font-medium transition
             ${selectedGenre === genre.id
-              ? "bg-[#AB8BFF] text-[#030014]"
-              : "bg-light-100/10 text-light-200 hover:bg-light-100/20"
+              ? "bg-primary text-white"
+              : "border border-line bg-surface text-ink-secondary hover:bg-surface-muted hover:text-ink"
             }`}
         >
           {genre.name}

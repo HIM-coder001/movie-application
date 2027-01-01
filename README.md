@@ -2,8 +2,6 @@
 
 A React application for discovering and exploring movies, powered by the [TMDB API](https://www.themoviedb.org/documentation/api).
 
-![MovieApp Hero](movie-app/public/hero.png)
-
 ---
 
 ## Features
@@ -33,7 +31,6 @@ A React application for discovering and exploring movies, powered by the [TMDB A
 | [React 19](https://react.dev) | UI framework |
 | [Vite](https://vitejs.dev) | Build tool and dev server |
 | [Tailwind CSS v4](https://tailwindcss.com) | Styling |
-| [Flowbite React](https://flowbite-react.com) | Spinner component |
 | [TMDB API](https://developer.themoviedb.org) | Movie data and trailers |
 
 ---
@@ -89,14 +86,12 @@ npm run preview
 movie-app/
 ├── public/
 │   ├── favicon.svg           # Movie reel SVG favicon
-│   ├── hero.png              # Hero image
-│   ├── hero-bg.png           # Hero background pattern
-│   ├── logo.png              # App logo
 │   ├── no-movie.png          # Fallback poster image
 │   ├── star.svg              # Star icon for ratings
 │   └── search.svg            # Search icon
 ├── src/
 │   ├── components/
+│   │   ├── AppBar.jsx        # Top bar: wordmark, search, watchlist nav
 │   │   ├── GenreFilter.jsx   # Genre filter pills
 │   │   ├── MovieCard.jsx     # Individual movie card
 │   │   ├── MovieModal.jsx    # Trailer + details modal

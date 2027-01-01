@@ -1,10 +1,10 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import Search from "./components/Search";
+import AppBar from "./components/AppBar";
 import MovieCard from "./components/MovieCard";
 import MovieModal from "./components/MovieModal";
 import GenreFilter from "./components/GenreFilter";
 import SortDropdown from "./components/SortDropdown";
-import { Component as Spinner } from "./components/Spinner";
+import Spinner from "./components/Spinner";
 
 const API_BASE_URL = "https://api.themoviedb.org/3";
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
@@ -234,173 +234,138 @@ const App = () => {
 
   return (
     <main>
-      <div className="pattern">
-        <div className="wrapper">
+      <AppBar
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
+        activeView={activeView}
+        onViewChange={setActiveView}
+        watchlistCount={bookmarkedMovies.length}
+      />
 
-          {/* ── Hero ── */}
-          <header>
-            <img src="/hero.png" alt="Hero" />
+      <div className="wrapper">
+        {/* ── Trending ── */}
+        {activeView === "discover" && !searchTerm && trendingMovies.length > 0 && (
+          <section className="trending">
+            <h2>Trending This Week</h2>
+            <ul>
+              {trendingMovies.map((movie, index) => (
+                <li key={movie.id}>
+                  <p>{index + 1}</p>
+                  <img
+                    src={
+                      movie.poster_path
+                        ? `https://image.tmdb.org/t/p/w200${movie.poster_path}`
+                        : "/no-movie.png"
+                    }
+                    alt={movie.title}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* ── Discover / Watchlist ── */}
+        <section className="all-movies">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <h1>
-              Find <span className="text-gradient">Movies</span> You'll Enjoy
-              Without the Hassle
+              {activeView === "watchlist"
+                ? "Watchlist"
+                : searchTerm
+                  ? `Results for "${searchTerm}"`
+                  : "Discover"}
             </h1>
-            <Search searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
-          </header>
+            {activeView === "discover" && !searchTerm && (
+              <SortDropdown value={sortBy} onChange={handleSortChange} />
+            )}
+          </div>
 
-          {/* ── Trending ── */}
-          {activeView === "discover" && !searchTerm && trendingMovies.length > 0 && (
-            <section className="trending">
-              <h2>Trending This Week</h2>
+          {/* Genre pills (hidden during search) */}
+          {activeView === "discover" && !searchTerm && genres.length > 0 && (
+            <GenreFilter
+              genres={genres}
+              selectedGenre={selectedGenre}
+              onSelect={handleGenreSelect}
+            />
+          )}
+
+          {activeView === "watchlist" ? (
+            bookmarkedMovies.length === 0 ? (
+              <p className="text-ink-secondary">
+                Your watchlist is empty. Save movies while browsing to find them here.
+              </p>
+            ) : filteredBookmarkedMovies.length === 0 ? (
+              <p className="text-ink-secondary">
+                No saved movies match &quot;{searchTerm}&quot;.
+              </p>
+            ) : (
               <ul>
-                {trendingMovies.map((movie, index) => (
-                  <li key={movie.id}>
-                    <p>{index + 1}</p>
-                    <img
-                      src={
-                        movie.poster_path
-                          ? `https://image.tmdb.org/t/p/w200${movie.poster_path}`
-                          : "/no-movie.png"
-                      }
-                      alt={movie.title}
+                {filteredBookmarkedMovies.map((movie) => (
+                  <li
+                    key={movie.id}
+                    onClick={() => setSelectedMovie(movie)}
+                    className="cursor-pointer"
+                  >
+                    <MovieCard
+                      movie={movie}
+                      isBookmarked
+                      onToggleBookmark={toggleBookmark}
                     />
                   </li>
                 ))}
               </ul>
-            </section>
-          )}
-
-          {/* ── All / Search Results ── */}
-          <section className="all-movies">
-
-            {/* Section heading + sort (sort hidden during search) */}
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <h2>
-                {activeView === "watchlist"
-                  ? "My Watchlist"
-                  : searchTerm
-                    ? `Results for "${searchTerm}"`
-                    : "All Movies"}
-              </h2>
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="flex gap-2" aria-label="Movie views">
-                  <button
-                    type="button"
-                    onClick={() => setActiveView("discover")}
-                    aria-pressed={activeView === "discover"}
-                    className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                      activeView === "discover"
-                        ? "bg-[#AB8BFF] text-[#030014]"
-                        : "bg-light-100/10 text-light-200 hover:bg-light-100/20"
-                    }`}
+            )
+          ) : isLoading ? (
+            <div className="flex justify-center py-16">
+              <Spinner />
+            </div>
+          ) : errorMessage ? (
+            <p className="text-danger">{errorMessage}</p>
+          ) : (
+            <>
+              <ul>
+                {movieList.map((movie) => (
+                  <li
+                    key={movie.id}
+                    onClick={() => setSelectedMovie(movie)}
+                    className="cursor-pointer"
                   >
-                    Discover
-                  </button>
+                    <MovieCard
+                      movie={movie}
+                      isBookmarked={bookmarkedMovies.some(
+                        (savedMovie) => savedMovie.id === movie.id
+                      )}
+                      onToggleBookmark={toggleBookmark}
+                    />
+                  </li>
+                ))}
+              </ul>
+
+              {/* ── Load More ── */}
+              {loadMoreError && (
+                <p className="text-danger text-sm text-center">{loadMoreError}</p>
+              )}
+              {hasMore && (
+                <div className="flex justify-center">
                   <button
-                    type="button"
-                    onClick={() => setActiveView("watchlist")}
-                    aria-pressed={activeView === "watchlist"}
-                    className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
-                      activeView === "watchlist"
-                        ? "bg-[#AB8BFF] text-[#030014]"
-                        : "bg-light-100/10 text-light-200 hover:bg-light-100/20"
-                    }`}
+                    onClick={handleLoadMore}
+                    disabled={isLoadingMore}
+                    className="flex items-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
                   >
-                    My Watchlist ({bookmarkedMovies.length})
+                    {isLoadingMore ? (
+                      <>
+                        <span className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                        Loading...
+                      </>
+                    ) : (
+                      "Load More"
+                    )}
                   </button>
                 </div>
-                {activeView === "discover" && !searchTerm && (
-                  <SortDropdown value={sortBy} onChange={handleSortChange} />
-                )}
-              </div>
-            </div>
-
-            {/* Genre pills (hidden during search) */}
-            {activeView === "discover" && !searchTerm && genres.length > 0 && (
-              <GenreFilter
-                genres={genres}
-                selectedGenre={selectedGenre}
-                onSelect={handleGenreSelect}
-              />
-            )}
-
-            {activeView === "watchlist" ? (
-              bookmarkedMovies.length === 0 ? (
-                <p className="text-light-200">
-                  Your watchlist is empty. Save movies while browsing to find them here.
-                </p>
-              ) : filteredBookmarkedMovies.length === 0 ? (
-                <p className="text-light-200">
-                  No saved movies match &quot;{searchTerm}&quot;.
-                </p>
-              ) : (
-                <ul>
-                  {filteredBookmarkedMovies.map((movie) => (
-                    <li
-                      key={movie.id}
-                      onClick={() => setSelectedMovie(movie)}
-                      className="cursor-pointer"
-                    >
-                      <MovieCard
-                        movie={movie}
-                        isBookmarked
-                        onToggleBookmark={toggleBookmark}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              )
-            ) : isLoading ? (
-              <div className="flex justify-center py-16">
-                <Spinner />
-              </div>
-            ) : errorMessage ? (
-              <p className="text-red-500">{errorMessage}</p>
-            ) : (
-              <>
-                <ul>
-                  {movieList.map((movie) => (
-                    <li
-                      key={movie.id}
-                      onClick={() => setSelectedMovie(movie)}
-                      className="cursor-pointer"
-                    >
-                      <MovieCard
-                        movie={movie}
-                        isBookmarked={bookmarkedMovies.some(
-                          (savedMovie) => savedMovie.id === movie.id
-                        )}
-                        onToggleBookmark={toggleBookmark}
-                      />
-                    </li>
-                  ))}
-                </ul>
-
-                {/* ── Load More ── */}
-                {loadMoreError && (
-                  <p className="text-red-500 text-sm text-center">{loadMoreError}</p>
-                )}
-                {hasMore && (
-                  <div className="flex justify-center mt-10">
-                    <button
-                      onClick={handleLoadMore}
-                      disabled={isLoadingMore}
-                      className="flex items-center gap-2 px-8 py-3 rounded-xl bg-[#AB8BFF] text-[#030014] font-semibold text-sm hover:bg-[#D6C7FF] transition disabled:opacity-60 disabled:cursor-not-allowed"
-                    >
-                      {isLoadingMore ? (
-                        <>
-                          <span className="w-4 h-4 border-2 border-[#030014]/30 border-t-[#030014] rounded-full animate-spin" />
-                          Loading...
-                        </>
-                      ) : (
-                        "Load More"
-                      )}
-                    </button>
-                  </div>
-                )}
-              </>
-            )}
-          </section>
-        </div>
+              )}
+            </>
+          )}
+        </section>
       </div>
 
       {selectedMovie && (

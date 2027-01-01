@@ -126,18 +126,18 @@ const MovieModal = ({
   return (
     /* Backdrop overlay */
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-950/50 p-4"
       onClick={onClose}
     >
       {/* Modal panel — stop click propagation so inner clicks don't close */}
       <div
-        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl bg-dark-100 shadow-2xl"
+        className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-xl bg-surface shadow-lg"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 flex items-center justify-center w-9 h-9 rounded-full bg-black/60 text-white hover:bg-black transition"
+          className="absolute top-4 right-4 z-10 flex items-center justify-center w-9 h-9 rounded-full border border-line bg-white text-ink hover:bg-surface-muted transition"
           aria-label="Close"
         >
           ✕
@@ -145,7 +145,7 @@ const MovieModal = ({
 
         {loading ? (
           <div className="flex items-center justify-center h-64">
-            <div className="w-10 h-10 border-4 border-light-100/20 border-t-[#AB8BFF] rounded-full animate-spin" />
+            <div className="w-10 h-10 border-4 border-line border-t-ink rounded-full animate-spin" />
           </div>
         ) : (
           <>
@@ -153,7 +153,7 @@ const MovieModal = ({
             {trailerKey ? (
               <div className="aspect-video w-full">
                 <iframe
-                  className="w-full h-full rounded-t-2xl"
+                  className="w-full h-full rounded-t-xl"
                   src={`https://www.youtube.com/embed/${trailerKey}?autoplay=1&rel=0`}
                   title={`${movie.title} trailer`}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -164,10 +164,10 @@ const MovieModal = ({
               <img
                 src={backdropUrl}
                 alt={movie.title}
-                className="w-full rounded-t-2xl object-cover max-h-72"
+                className="w-full rounded-t-xl object-cover max-h-72"
               />
             ) : (
-              <div className="w-full h-48 rounded-t-2xl bg-primary flex items-center justify-center text-light-200 text-sm">
+              <div className="w-full h-48 rounded-t-xl bg-surface-muted flex items-center justify-center text-ink-secondary text-sm">
                 No trailer available
               </div>
             )}
@@ -175,17 +175,17 @@ const MovieModal = ({
             {/* Info */}
             <div className="p-6 space-y-4">
               <div className="flex items-start justify-between gap-4">
-                <h2 className="!text-left">{movie.title}</h2>
+                <h2 className="text-left text-xl font-semibold text-ink">{movie.title}</h2>
                 <div className="flex items-center gap-1 shrink-0">
                   <img src="/star.svg" alt="rating" className="w-5 h-5" />
-                  <span className="text-white font-bold text-lg">
+                  <span className="font-semibold text-lg text-ink tabular-nums">
                     {movie.vote_average?.toFixed(1) ?? "N/A"}
                   </span>
                 </div>
               </div>
 
               {/* Meta row */}
-              <div className="flex flex-wrap gap-3 text-sm text-gray-100">
+              <div className="flex flex-wrap gap-3 text-sm text-ink-secondary">
                 {movie.release_date && (
                   <span>{movie.release_date.split("-")[0]}</span>
                 )}
@@ -205,27 +205,27 @@ const MovieModal = ({
 
               {/* Overview */}
               {movie.overview && (
-                <p className="text-light-200 text-sm leading-relaxed">
+                <p className="text-ink-secondary text-sm leading-relaxed">
                   {movie.overview}
                 </p>
               )}
 
               {/* Regional streaming availability */}
-              <section className="space-y-3 border-t border-white/10 pt-4">
+              <section className="space-y-3 border-t border-line pt-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="text-white font-semibold">Where to Watch</h3>
-                  <label className="flex items-center gap-2 text-sm text-light-200">
+                  <h3 className="text-ink font-semibold">Where to Watch</h3>
+                  <label className="flex items-center gap-2 text-sm text-ink-secondary">
                     Region
                     <select
                       value={region}
                       onChange={(event) => onRegionChange(event.target.value)}
-                      className="rounded-lg border border-white/15 bg-dark-100 px-3 py-2 text-white"
+                      className="rounded-lg border border-line bg-surface px-3 py-2 text-ink"
                     >
                       {regionOptions.map((option) => (
                         <option
                           key={option.iso_3166_1}
                           value={option.iso_3166_1}
-                          className="bg-dark-100"
+                          className="bg-surface"
                         >
                           {option.english_name}
                         </option>
@@ -235,15 +235,15 @@ const MovieModal = ({
                 </div>
 
                 {isLoadingProviders ? (
-                  <p className="text-sm text-light-200">Checking availability...</p>
+                  <p className="text-sm text-ink-secondary">Checking availability...</p>
                 ) : providerError ? (
-                  <p className="text-sm text-red-400">
+                  <p className="text-sm text-danger">
                     Couldn&apos;t load streaming availability. Please try again later.
                   </p>
                 ) : providerInfo ? (
                   <div className="space-y-4">
                     {!hasProviders && (
-                      <p className="text-sm text-light-200">
+                      <p className="text-sm text-ink-secondary">
                         No streaming or rental options found for this region.
                       </p>
                     )}
@@ -253,14 +253,14 @@ const MovieModal = ({
 
                       return (
                         <div key={category}>
-                          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-light-200">
+                          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-secondary">
                             {label}
                           </h4>
                           <ul className="flex flex-wrap gap-3">
                             {providers.map((provider) => (
                               <li
                                 key={`${category}-${provider.provider_id}`}
-                                className="flex items-center gap-2 text-sm text-white"
+                                className="flex items-center gap-2 text-sm text-ink"
                               >
                                 {provider.logo_path && (
                                   <img
@@ -281,14 +281,14 @@ const MovieModal = ({
                         href={providerInfo.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-block rounded-lg bg-[#AB8BFF] px-5 py-2.5 text-sm font-semibold text-[#030014] transition hover:bg-[#D6C7FF]"
+                        className="inline-block rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-hover"
                       >
                         See viewing options →
                       </a>
                     )}
                   </div>
                 ) : (
-                  <p className="text-sm text-light-200">
+                  <p className="text-sm text-ink-secondary">
                     No streaming or rental options found for this region.
                   </p>
                 )}
@@ -300,7 +300,7 @@ const MovieModal = ({
                   type="button"
                   onClick={() => onToggleBookmark(movie)}
                   aria-pressed={isBookmarked}
-                  className="rounded-lg border border-[#AB8BFF] px-5 py-2.5 text-sm font-semibold text-[#D6C7FF] transition hover:bg-[#AB8BFF]/10"
+                  className="rounded-lg border border-line px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-surface-muted"
                 >
                   {isBookmarked ? "Remove from Watchlist" : "Save to Watchlist"}
                 </button>
@@ -308,7 +308,7 @@ const MovieModal = ({
                   href={`https://www.themoviedb.org/movie/${movie.id}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block rounded-lg px-3 py-2.5 text-sm font-semibold text-light-200 transition hover:text-white"
+                  className="inline-block rounded-lg px-3 py-2.5 text-sm font-semibold text-ink-secondary transition hover:text-ink"
                 >
                   View on TMDB →
                 </a>
