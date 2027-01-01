@@ -319,13 +319,14 @@ const MovieModal = ({
                   <div className="flex items-start justify-between gap-4">
                     <h2
                       id={titleId}
-                      className="text-left text-xl font-semibold text-ink"
+                      className="text-left text-xl font-semibold text-ink sm:text-2xl"
                     >
                       {movie.title}
                     </h2>
                     <span className="flex shrink-0 items-center gap-1">
                       <img src="/star.svg" alt="" className="size-4" />
                       <span className="text-base font-semibold text-ink tabular-nums">
+                        <span className="sr-only">Rating: </span>
                         {movie.vote_average
                           ? movie.vote_average.toFixed(1)
                           : "N/A"}
@@ -340,7 +341,7 @@ const MovieModal = ({
                   )}
 
                   {movie.overview && (
-                    <p className="mt-4 text-sm leading-relaxed text-ink-secondary">
+                    <p className="mt-4 text-[15px] leading-relaxed text-ink-secondary">
                       {movie.overview}
                     </p>
                   )}
@@ -426,9 +427,21 @@ const MovieModal = ({
                           href={providerInfo.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="self-start rounded-lg border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surface-muted"
+                          className="inline-flex items-center gap-1.5 self-start rounded-lg border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink transition hover:bg-surface-muted"
                         >
                           See viewing options
+                          <svg
+                            viewBox="0 0 24 24"
+                            className="size-3.5"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path d="M7 17 17 7M8 7h9v9" />
+                          </svg>
                         </a>
                       )}
                     </div>
@@ -455,9 +468,21 @@ const MovieModal = ({
                 href={`https://www.themoviedb.org/movie/${movie.id}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-2.5 text-sm font-semibold text-ink-secondary transition hover:text-ink"
+                className="ml-auto inline-flex items-center gap-1.5 px-3 py-2.5 text-sm font-semibold text-ink-secondary transition hover:text-ink"
               >
                 View on TMDB
+                <svg
+                  viewBox="0 0 24 24"
+                  className="size-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M7 17 17 7M8 7h9v9" />
+                </svg>
               </a>
             </footer>
           </>
