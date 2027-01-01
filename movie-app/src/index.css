@@ -101,8 +101,20 @@
   .movie-card {
     @apply bg-dark-100 p-5 rounded-2xl shadow-inner shadow-light-100/10;
 
-    & img {
+    & .poster {
+      @apply relative;
+    }
+
+    & .poster-image {
       @apply rounded-lg h-auto w-full;
+    }
+
+    & .bookmark-button {
+      @apply absolute top-3 right-3 flex size-10 items-center justify-center rounded-full bg-black/70 text-white transition hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#AB8BFF];
+
+      & svg {
+        @apply size-5;
+      }
     }
 
     & h3 {

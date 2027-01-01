@@ -11,10 +11,21 @@ const API_OPTIONS = {
   },
 };
 
-const MovieModal = ({ movie, onClose }) => {
+const MovieModal = ({
+  movie,
+  onClose,
+  isBookmarked,
+  onToggleBookmark,
+  region,
+  onRegionChange,
+  regions,
+}) => {
   const [trailerKey, setTrailerKey] = useState(null);
   const [details, setDetails] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [watchProviders, setWatchProviders] = useState(null);
+  const [isLoadingProviders, setIsLoadingProviders] = useState(true);
+  const [providerError, setProviderError] = useState(false);
 
   useEffect(() => {
     const handleKey = (e) => e.key === "Escape" && onClose();
@@ -65,13 +76,52 @@ const MovieModal = ({ movie, onClose }) => {
       }
     };
 
+    const fetchWatchProviders = async () => {
+      setIsLoadingProviders(true);
+      setWatchProviders(null);
+      setProviderError(false);
+      try {
+        const res = await fetch(
+          `${API_BASE_URL}/movie/${movie.id}/watch/providers`,
+          { ...API_OPTIONS, signal: controller.signal }
+        );
+        if (!res.ok) throw new Error("Failed to fetch watch providers");
+        const data = await res.json();
+        setWatchProviders(data.results ?? {});
+      } catch (err) {
+        if (err.name !== "AbortError") {
+          console.error("Error fetching watch providers:", err);
+          setProviderError(true);
+        }
+      } finally {
+        if (!controller.signal.aborted) setIsLoadingProviders(false);
+      }
+    };
+
     fetchDetails();
+    fetchWatchProviders();
     return () => controller.abort();
   }, [movie.id]);
 
   const backdropUrl = movie.backdrop_path
     ? `https://image.tmdb.org/t/p/w1280${movie.backdrop_path}`
     : null;
+  const regionOptions = [...regions];
+  if (!regionOptions.some((option) => option.iso_3166_1 === region)) {
+    regionOptions.push({ iso_3166_1: region, english_name: region });
+  }
+  regionOptions.sort((a, b) => a.english_name.localeCompare(b.english_name));
+  const providerInfo = watchProviders?.[region];
+  const providerCategories = [
+    ["flatrate", "Stream"],
+    ["free", "Free"],
+    ["ads", "With ads"],
+    ["rent", "Rent"],
+    ["buy", "Buy"],
+  ];
+  const hasProviders = providerCategories.some(
+    ([category]) => providerInfo?.[category]?.length
+  );
 
   return (
     /* Backdrop overlay */
@@ -160,15 +210,109 @@ const MovieModal = ({ movie, onClose }) => {
                 </p>
               )}
 
+              {/* Regional streaming availability */}
+              <section className="space-y-3 border-t border-white/10 pt-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h3 className="text-white font-semibold">Where to Watch</h3>
+                  <label className="flex items-center gap-2 text-sm text-light-200">
+                    Region
+                    <select
+                      value={region}
+                      onChange={(event) => onRegionChange(event.target.value)}
+                      className="rounded-lg border border-white/15 bg-dark-100 px-3 py-2 text-white"
+                    >
+                      {regionOptions.map((option) => (
+                        <option
+                          key={option.iso_3166_1}
+                          value={option.iso_3166_1}
+                          className="bg-dark-100"
+                        >
+                          {option.english_name}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+
+                {isLoadingProviders ? (
+                  <p className="text-sm text-light-200">Checking availability...</p>
+                ) : providerError ? (
+                  <p className="text-sm text-red-400">
+                    Couldn&apos;t load streaming availability. Please try again later.
+                  </p>
+                ) : providerInfo ? (
+                  <div className="space-y-4">
+                    {!hasProviders && (
+                      <p className="text-sm text-light-200">
+                        No streaming or rental options found for this region.
+                      </p>
+                    )}
+                    {providerCategories.map(([category, label]) => {
+                      const providers = providerInfo[category];
+                      if (!providers?.length) return null;
+
+                      return (
+                        <div key={category}>
+                          <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-light-200">
+                            {label}
+                          </h4>
+                          <ul className="flex flex-wrap gap-3">
+                            {providers.map((provider) => (
+                              <li
+                                key={`${category}-${provider.provider_id}`}
+                                className="flex items-center gap-2 text-sm text-white"
+                              >
+                                {provider.logo_path && (
+                                  <img
+                                    src={`https://image.tmdb.org/t/p/w92${provider.logo_path}`}
+                                    alt=""
+                                    className="h-8 w-8 rounded-md object-cover"
+                                  />
+                                )}
+                                {provider.provider_name}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      );
+                    })}
+                    {providerInfo.link && (
+                      <a
+                        href={providerInfo.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block rounded-lg bg-[#AB8BFF] px-5 py-2.5 text-sm font-semibold text-[#030014] transition hover:bg-[#D6C7FF]"
+                      >
+                        See viewing options →
+                      </a>
+                    )}
+                  </div>
+                ) : (
+                  <p className="text-sm text-light-200">
+                    No streaming or rental options found for this region.
+                  </p>
+                )}
+              </section>
+
               {/* Watch on TMDB link */}
-              <a
-                href={`https://www.themoviedb.org/movie/${movie.id}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block mt-2 px-5 py-2.5 rounded-lg bg-[#AB8BFF] text-[#030014] font-semibold text-sm hover:bg-[#D6C7FF] transition"
-              >
-                View on TMDB →
-              </a>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => onToggleBookmark(movie)}
+                  aria-pressed={isBookmarked}
+                  className="rounded-lg border border-[#AB8BFF] px-5 py-2.5 text-sm font-semibold text-[#D6C7FF] transition hover:bg-[#AB8BFF]/10"
+                >
+                  {isBookmarked ? "Remove from Watchlist" : "Save to Watchlist"}
+                </button>
+                <a
+                  href={`https://www.themoviedb.org/movie/${movie.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block rounded-lg px-3 py-2.5 text-sm font-semibold text-light-200 transition hover:text-white"
+                >
+                  View on TMDB →
+                </a>
+              </div>
             </div>
           </>
         )}

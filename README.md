@@ -15,11 +15,13 @@ A React application for discovering and exploring movies, powered by the [TMDB A
 - **Load more** - paginated browsing with a "Load More" button
 - **Trending this week** - a horizontal scrollable strip showing the top 5 trending movies of the week
 - **Movie cards** - each card shows the poster, title, star rating, original language, and release year
+- **My Watchlist** - save movies from cards or the details modal; saved movies persist in this browser
+- **Where to Watch** - see streaming, free, rental, and purchase providers by region, with a link to viewing options
 - **Trailer modal** - click any movie to open a modal with:
   - Embedded YouTube trailer (auto-plays when available)
   - Fallback backdrop image if no trailer exists
   - Runtime, genres, and overview
-  - Link to the movie's TMDB page for streaming provider info
+  - Regional provider availability and a link to viewing options
 - **Movie reel favicon** - custom SVG favicon matching the app's color scheme
 
 ---
@@ -118,12 +120,14 @@ This app uses the following TMDB endpoints:
 |---|---|
 | `GET /discover/movie` | Default popular movies list, genre filter and sorting |
 | `GET /genre/movie/list` | Genre list for the filter pills |
+| `GET /configuration/countries` | Regions available for filtering provider results |
 | `GET /search/movie` | Search results |
 | `GET /trending/movie/week` | Trending movies strip |
 | `GET /movie/{id}` | Movie details (runtime, genres) |
 | `GET /movie/{id}/videos` | Trailer key for YouTube embed |
+| `GET /movie/{id}/watch/providers` | Regional streaming, rental, and purchase availability |
 
-> **Note:** TMDB does not host video streams. The trailer modal embeds the official YouTube trailer. Actual streaming availability varies by region and is linked via TMDB's movie page.
+> **Note:** TMDB does not host video streams. The trailer modal embeds the official YouTube trailer. Provider availability varies by region; the app links out to the viewing-options page supplied by TMDB rather than streaming movies itself. The watchlist is stored locally in the current browser.
 
 ---
 

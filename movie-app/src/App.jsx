@@ -17,6 +17,38 @@ const API_OPTIONS = {
   },
 };
 
+const WATCHLIST_STORAGE_KEY = "movie-app-watchlist";
+const REGION_STORAGE_KEY = "movie-app-region";
+
+const getSavedMovies = () => {
+  try {
+    const savedMovies = localStorage.getItem(WATCHLIST_STORAGE_KEY);
+    if (!savedMovies) return [];
+
+    const parsedMovies = JSON.parse(savedMovies);
+    if (!Array.isArray(parsedMovies)) {
+      throw new Error("Saved watchlist must be an array");
+    }
+
+    return parsedMovies;
+  } catch (err) {
+    console.error("Error loading watchlist:", err);
+    return [];
+  }
+};
+
+const getPreferredRegion = () => {
+  try {
+    const savedRegion = localStorage.getItem(REGION_STORAGE_KEY);
+    if (savedRegion && /^[A-Z]{2}$/.test(savedRegion)) return savedRegion;
+  } catch (err) {
+    console.error("Error loading preferred region:", err);
+  }
+
+  const localeRegion = navigator.language.split("-").pop()?.toUpperCase();
+  return localeRegion?.length === 2 ? localeRegion : "US";
+};
+
 const App = () => {
   const [searchTerm, setSearchTerm]       = useState("");
   const [errorMessage, setErrorMessage]   = useState("");
@@ -24,15 +56,43 @@ const App = () => {
   const [movieList, setMovieList]         = useState([]);
   const [trendingMovies, setTrendingMovies] = useState([]);
   const [genres, setGenres]               = useState([]);
+  const [regions, setRegions]             = useState([]);
   const [selectedGenre, setSelectedGenre] = useState(null);
   const [sortBy, setSortBy]               = useState("popularity.desc");
   const [isLoading, setIsLoading]         = useState(false);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [selectedMovie, setSelectedMovie] = useState(null);
+  const [bookmarkedMovies, setBookmarkedMovies] = useState(getSavedMovies);
+  const [activeView, setActiveView] = useState("discover");
+  const [region, setRegion] = useState(getPreferredRegion);
   const [page, setPage]                   = useState(1);
   const [totalPages, setTotalPages]       = useState(1);
 
   const closeModal = useCallback(() => setSelectedMovie(null), []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(WATCHLIST_STORAGE_KEY, JSON.stringify(bookmarkedMovies));
+    } catch (err) {
+      console.error("Error saving watchlist:", err);
+    }
+  }, [bookmarkedMovies]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(REGION_STORAGE_KEY, region);
+    } catch (err) {
+      console.error("Error saving preferred region:", err);
+    }
+  }, [region]);
+
+  const toggleBookmark = (movie) => {
+    setBookmarkedMovies((savedMovies) =>
+      savedMovies.some((savedMovie) => savedMovie.id === movie.id)
+        ? savedMovies.filter((savedMovie) => savedMovie.id !== movie.id)
+        : [...savedMovies, movie]
+    );
+  };
 
   const requestIdRef = useRef(0);
   const abortControllerRef = useRef(null);
@@ -49,6 +109,21 @@ const App = () => {
       }
     };
     fetchGenres();
+  }, []);
+
+  useEffect(() => {
+    const fetchRegions = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/configuration/countries`, API_OPTIONS);
+        if (!res.ok) throw new Error("Failed to fetch regions");
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error("Invalid regions response");
+        setRegions(data);
+      } catch (err) {
+        console.error("Error fetching regions:", err);
+      }
+    };
+    fetchRegions();
   }, []);
 
   // ── Fetch trending once ────────────────────────────────────────────────────
@@ -131,11 +206,13 @@ const App = () => {
 
   // ── Re-fetch when search / genre / sort changes ────────────────────────────
   useEffect(() => {
+    if (activeView !== "discover") return undefined;
+
     const timer = setTimeout(() => {
       fetchMovies(searchTerm, 1, false, selectedGenre, sortBy);
     }, 500);
     return () => clearTimeout(timer);
-  }, [searchTerm, selectedGenre, sortBy, fetchMovies]);
+  }, [activeView, searchTerm, selectedGenre, sortBy, fetchMovies]);
 
   const handleGenreSelect = (genreId) => {
     setSelectedGenre(genreId);
@@ -151,6 +228,9 @@ const App = () => {
   };
 
   const hasMore = page < totalPages;
+  const filteredBookmarkedMovies = bookmarkedMovies.filter((movie) =>
+    movie.title.toLowerCase().includes(searchTerm.trim().toLowerCase())
+  );
 
   return (
     <main>
@@ -168,7 +248,7 @@ const App = () => {
           </header>
 
           {/* ── Trending ── */}
-          {!searchTerm && trendingMovies.length > 0 && (
+          {activeView === "discover" && !searchTerm && trendingMovies.length > 0 && (
             <section className="trending">
               <h2>Trending This Week</h2>
               <ul>
@@ -195,15 +275,47 @@ const App = () => {
             {/* Section heading + sort (sort hidden during search) */}
             <div className="flex flex-wrap items-center justify-between gap-4">
               <h2>
-                {searchTerm ? `Results for "${searchTerm}"` : "All Movies"}
+                {activeView === "watchlist"
+                  ? "My Watchlist"
+                  : searchTerm
+                    ? `Results for "${searchTerm}"`
+                    : "All Movies"}
               </h2>
-              {!searchTerm && (
-                <SortDropdown value={sortBy} onChange={handleSortChange} />
-              )}
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex gap-2" aria-label="Movie views">
+                  <button
+                    type="button"
+                    onClick={() => setActiveView("discover")}
+                    aria-pressed={activeView === "discover"}
+                    className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
+                      activeView === "discover"
+                        ? "bg-[#AB8BFF] text-[#030014]"
+                        : "bg-light-100/10 text-light-200 hover:bg-light-100/20"
+                    }`}
+                  >
+                    Discover
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setActiveView("watchlist")}
+                    aria-pressed={activeView === "watchlist"}
+                    className={`rounded-lg px-4 py-2 text-sm font-semibold transition ${
+                      activeView === "watchlist"
+                        ? "bg-[#AB8BFF] text-[#030014]"
+                        : "bg-light-100/10 text-light-200 hover:bg-light-100/20"
+                    }`}
+                  >
+                    My Watchlist ({bookmarkedMovies.length})
+                  </button>
+                </div>
+                {activeView === "discover" && !searchTerm && (
+                  <SortDropdown value={sortBy} onChange={handleSortChange} />
+                )}
+              </div>
             </div>
 
             {/* Genre pills (hidden during search) */}
-            {!searchTerm && genres.length > 0 && (
+            {activeView === "discover" && !searchTerm && genres.length > 0 && (
               <GenreFilter
                 genres={genres}
                 selectedGenre={selectedGenre}
@@ -211,7 +323,33 @@ const App = () => {
               />
             )}
 
-            {isLoading ? (
+            {activeView === "watchlist" ? (
+              bookmarkedMovies.length === 0 ? (
+                <p className="text-light-200">
+                  Your watchlist is empty. Save movies while browsing to find them here.
+                </p>
+              ) : filteredBookmarkedMovies.length === 0 ? (
+                <p className="text-light-200">
+                  No saved movies match &quot;{searchTerm}&quot;.
+                </p>
+              ) : (
+                <ul>
+                  {filteredBookmarkedMovies.map((movie) => (
+                    <li
+                      key={movie.id}
+                      onClick={() => setSelectedMovie(movie)}
+                      className="cursor-pointer"
+                    >
+                      <MovieCard
+                        movie={movie}
+                        isBookmarked
+                        onToggleBookmark={toggleBookmark}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              )
+            ) : isLoading ? (
               <div className="flex justify-center py-16">
                 <Spinner />
               </div>
@@ -221,13 +359,19 @@ const App = () => {
               <>
                 <ul>
                   {movieList.map((movie) => (
-                    <div
+                    <li
                       key={movie.id}
                       onClick={() => setSelectedMovie(movie)}
                       className="cursor-pointer"
                     >
-                      <MovieCard movie={movie} />
-                    </div>
+                      <MovieCard
+                        movie={movie}
+                        isBookmarked={bookmarkedMovies.some(
+                          (savedMovie) => savedMovie.id === movie.id
+                        )}
+                        onToggleBookmark={toggleBookmark}
+                      />
+                    </li>
                   ))}
                 </ul>
 
@@ -260,7 +404,17 @@ const App = () => {
       </div>
 
       {selectedMovie && (
-        <MovieModal movie={selectedMovie} onClose={closeModal} />
+        <MovieModal
+          movie={selectedMovie}
+          onClose={closeModal}
+          isBookmarked={bookmarkedMovies.some(
+            (savedMovie) => savedMovie.id === selectedMovie.id
+          )}
+          onToggleBookmark={toggleBookmark}
+          region={region}
+          onRegionChange={setRegion}
+          regions={regions}
+        />
       )}
     </main>
   );
