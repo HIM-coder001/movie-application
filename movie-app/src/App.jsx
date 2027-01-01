@@ -294,21 +294,20 @@ const App = () => {
       <div className="wrapper">
         {/* ── Hero ── */}
         {activeView === "discover" && !searchTerm && (
-          <section className="relative overflow-hidden rounded-xl bg-primary-soft">
+          <section className="flex flex-col items-center gap-4 rounded-xl bg-primary-soft px-4 py-6 sm:gap-6 sm:px-8 sm:py-8">
             <img
               src="/hero.png"
               alt=""
               width="943"
               height="564"
               fetchPriority="high"
-              className="absolute inset-0 size-full object-cover object-[center_35%]"
+              className="block h-auto w-full max-w-[943px]"
             />
-            <div className="absolute inset-0 bg-linear-to-r from-primary-soft via-primary-soft/90 to-primary-soft/65 sm:via-primary-soft/75 sm:to-transparent" />
-            <div className="relative flex min-h-56 flex-col justify-center gap-2 px-6 py-8 sm:min-h-[300px] sm:gap-3 sm:px-10 lg:min-h-[340px]">
-              <h2 className="max-w-md text-2xl font-semibold tracking-tight text-ink sm:text-[28px] lg:text-3xl">
+            <div className="max-w-md text-center">
+              <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
                 Find your next movie night
               </h2>
-              <p className="max-w-md text-sm leading-relaxed text-ink-secondary sm:text-[15px]">
+              <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
                 Browse what&apos;s popular, filter by genre, and see where to
                 stream it. Save anything to your watchlist.
               </p>
