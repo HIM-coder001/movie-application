@@ -294,16 +294,19 @@ const App = () => {
       <div className="wrapper">
         {/* ── Hero ── */}
         {activeView === "discover" && !searchTerm && (
-          <section className="flex flex-col items-center gap-4 rounded-xl bg-primary-soft px-4 py-6 sm:gap-6 sm:px-8 sm:py-8">
+          <section className="hero-stage">
+            <span className="hero-beam hero-beam-a" aria-hidden="true" />
+            <span className="hero-beam hero-beam-b" aria-hidden="true" />
+            <span className="hero-beam hero-beam-c" aria-hidden="true" />
             <img
               src="/hero.png"
               alt=""
               width="943"
               height="564"
               fetchPriority="high"
-              className="block h-auto w-full max-w-[943px]"
+              className="relative block h-auto w-full max-w-[943px]"
             />
-            <div className="max-w-md text-center">
+            <div className="relative max-w-md text-center">
               <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
                 Find your next movie night
               </h2>

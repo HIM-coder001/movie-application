@@ -94,6 +94,58 @@
     }
   }
 
+  .hero-stage {
+    --hero-beam-a: rgba(255, 255, 255, 0.85);
+    --hero-beam-b: rgba(255, 255, 255, 0.5);
+    --hero-beam-c: rgba(255, 244, 214, 0.55);
+
+    @apply relative isolate flex flex-col items-center gap-4 overflow-hidden rounded-xl px-4 py-6 sm:gap-6 sm:px-8 sm:py-8;
+    background:
+      radial-gradient(90% 70% at 50% -10%, rgba(255, 255, 255, 0.6), transparent 60%),
+      linear-gradient(180deg, #cfe3e8 0%, #e2eef1 55%, #edf5f7 100%);
+  }
+
+  .dark .hero-stage {
+    --hero-beam-a: rgba(94, 200, 224, 0.3);
+    --hero-beam-b: rgba(255, 255, 255, 0.16);
+    --hero-beam-c: rgba(245, 158, 11, 0.16);
+
+    background:
+      radial-gradient(90% 70% at 50% -10%, rgba(94, 200, 224, 0.22), transparent 60%),
+      linear-gradient(180deg, #0b2028 0%, #12303a 55%, #0d242c 100%);
+  }
+
+  .hero-stage .hero-beam {
+    position: absolute;
+    top: -30%;
+    height: 170%;
+    width: clamp(180px, 32%, 380px);
+    transform-origin: 50% 0;
+    clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
+    filter: blur(12px);
+    mix-blend-mode: screen;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .hero-stage .hero-beam-a {
+    left: 6%;
+    background: linear-gradient(to bottom, var(--hero-beam-a) 0%, transparent 88%);
+    animation: hero-swing 9s ease-in-out infinite alternate;
+  }
+
+  .hero-stage .hero-beam-b {
+    left: 36%;
+    background: linear-gradient(to bottom, var(--hero-beam-b) 0%, transparent 90%);
+    animation: hero-swing-alt 12s ease-in-out -3s infinite alternate;
+  }
+
+  .hero-stage .hero-beam-c {
+    right: 5%;
+    background: linear-gradient(to bottom, var(--hero-beam-c) 0%, transparent 85%);
+    animation: hero-swing 14s ease-in-out -6s infinite alternate;
+  }
+
   .all-movies {
     @apply flex flex-col gap-6;
 
@@ -161,6 +213,57 @@
 @media (hover: none) {
   .movie-card .bookmark-button {
     opacity: 1;
+  }
+}
+
+@keyframes hero-swing {
+  from {
+    transform: rotate(-16deg);
+    opacity: 0.75;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  to {
+    transform: rotate(18deg) scaleY(1.06);
+    opacity: 0.85;
+  }
+}
+
+@keyframes hero-swing-alt {
+  from {
+    transform: rotate(14deg) translateX(-3%);
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 0.95;
+  }
+
+  to {
+    transform: rotate(-14deg) translateX(3%);
+    opacity: 0.7;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage .hero-beam {
+    animation: none;
+    opacity: 0.75;
+  }
+
+  .hero-stage .hero-beam-a {
+    transform: rotate(-12deg);
+  }
+
+  .hero-stage .hero-beam-b {
+    transform: rotate(4deg);
+  }
+
+  .hero-stage .hero-beam-c {
+    transform: rotate(15deg);
   }
 }
 
