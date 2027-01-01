@@ -59,7 +59,7 @@ const AppBar = ({
           <Search searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
         </div>
 
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ml-auto flex items-center gap-2">
           <button
             type="button"
             onClick={onToggleTheme}
@@ -75,13 +75,33 @@ const AppBar = ({
               type="button"
               onClick={() => onViewChange("watchlist")}
               aria-current={activeView === "watchlist" ? "page" : undefined}
-              className={`rounded-lg px-3 py-1.5 text-sm font-medium transition ${
+              className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium transition ${
                 activeView === "watchlist"
                   ? "bg-primary text-white"
                   : "text-ink-secondary hover:bg-surface-muted hover:text-ink"
               }`}
             >
-              Watchlist ({watchlistCount})
+              <svg
+                viewBox="0 0 24 24"
+                className="size-4"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-3.75L6 21V4.75Z" />
+              </svg>
+              <span>Watchlist</span>
+              <span
+                className={`min-w-5 rounded-full px-1.5 py-0.5 text-center text-xs font-semibold tabular-nums ${
+                  activeView === "watchlist"
+                    ? "bg-white/20 text-white"
+                    : "bg-primary-soft text-ink"
+                }`}
+              >
+                {watchlistCount}
+              </span>
             </button>
           </nav>
         </div>
