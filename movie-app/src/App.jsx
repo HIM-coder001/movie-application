@@ -18,6 +18,20 @@ const API_OPTIONS = {
 
 const WATCHLIST_STORAGE_KEY = "sinema-watchlist";
 const REGION_STORAGE_KEY = "sinema-region";
+const THEME_STORAGE_KEY = "sinema-theme";
+
+const getPreferredTheme = () => {
+  try {
+    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
+  } catch (err) {
+    console.error("Error loading preferred theme:", err);
+  }
+
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+};
 
 const getSavedMovies = () => {
   try {
@@ -65,6 +79,7 @@ const App = () => {
   const [bookmarkedMovies, setBookmarkedMovies] = useState(getSavedMovies);
   const [activeView, setActiveView] = useState("discover");
   const [region, setRegion] = useState(getPreferredRegion);
+  const [theme, setTheme] = useState(getPreferredTheme);
   const [page, setPage]                   = useState(1);
   const [totalPages, setTotalPages]       = useState(1);
   const [totalResults, setTotalResults]   = useState(0);
@@ -86,6 +101,15 @@ const App = () => {
       console.error("Error saving preferred region:", err);
     }
   }, [region]);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (err) {
+      console.error("Error saving preferred theme:", err);
+    }
+  }, [theme]);
 
   const toggleBookmark = (movie) => {
     setBookmarkedMovies((savedMovies) =>
@@ -252,6 +276,10 @@ const App = () => {
         activeView={activeView}
         onViewChange={setActiveView}
         watchlistCount={bookmarkedMovies.length}
+        theme={theme}
+        onToggleTheme={() =>
+          setTheme((current) => (current === "dark" ? "light" : "dark"))
+        }
       />
 
       <div className="wrapper">

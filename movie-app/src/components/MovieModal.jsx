@@ -205,7 +205,7 @@ const MovieModal = ({
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 z-10 flex size-9 items-center justify-center rounded-full border border-line bg-white/90 text-ink transition hover:bg-white"
+          className="absolute top-4 right-4 z-10 flex size-9 items-center justify-center rounded-full border border-line bg-surface/90 text-ink transition hover:bg-surface"
           aria-label="Close"
         >
           <svg
@@ -273,7 +273,7 @@ const MovieModal = ({
                         aria-label={`Play trailer for ${movie.title}`}
                         className="absolute inset-0 flex items-center justify-center bg-zinc-950/20 transition hover:bg-zinc-950/30"
                       >
-                        <span className="flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-ink">
+                        <span className="flex items-center gap-2 rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-ink">
                           <svg
                             viewBox="0 0 24 24"
                             className="size-3.5 fill-current"

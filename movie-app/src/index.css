@@ -19,6 +19,25 @@
   --font-sans: "DM Sans", system-ui, sans-serif;
 }
 
+.dark {
+  color-scheme: dark;
+
+  --color-page: #111114;
+  --color-surface: #18181b;
+  --color-surface-muted: #27272a;
+  --color-line: #2e2e33;
+
+  --color-ink: #fafafa;
+  --color-ink-secondary: #a1a1aa;
+  --color-ink-muted: #71717a;
+
+  --color-primary: #1f7a91;
+  --color-primary-hover: #1a6a7f;
+  --color-primary-soft: #12303a;
+  --color-rating: #f59e0b;
+  --color-danger: #f87171;
+}
+
 @layer base {
   body {
     @apply bg-page text-ink font-sans antialiased;
@@ -91,7 +110,7 @@
     }
 
     & .bookmark-button {
-      @apply absolute top-2 right-2 flex size-8 items-center justify-center rounded-full border border-line bg-white/90 text-ink opacity-0 transition hover:bg-white;
+      @apply absolute top-2 right-2 flex size-8 items-center justify-center rounded-full border border-line bg-surface/90 text-ink opacity-0 transition hover:bg-surface;
 
       & svg {
         @apply size-4;
