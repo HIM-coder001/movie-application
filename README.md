@@ -11,8 +11,9 @@ A React application for discovering and exploring movies, powered by the [TMDB A
 - **Genre filter** - filter movies by genre with a single click
 - **Sorting** - sort results by popularity, rating, release date, or revenue
 - **Load more** - paginated browsing with a "Load More" button
-- **Trending this week** - a horizontal scrollable strip showing the top 5 trending movies of the week
-- **Movie cards** - each card shows the poster, title, star rating, original language, and release year
+- **Trending this week** - a horizontal scrollable strip of the top 5 trending movies of the week; click one to open its details
+- **Movie cards** - a poster-first card showing the title, star rating, and release year; the whole card is keyboard accessible
+- **Results count** - shows the visible range and total results, with a quick clear link during search
 - **My Watchlist** - save movies from cards or the details modal; saved movies persist in this browser
 - **Where to Watch** - see streaming, free, rental, and purchase providers by region, with a link to viewing options
 - **Trailer modal** - click any movie to open a modal with:
