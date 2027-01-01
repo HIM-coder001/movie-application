@@ -11,11 +11,12 @@ Sinema (Swahili for *cinema*) is a React application for discovering and explori
 - **Genre filter** - filter movies by genre with a single click
 - **Sorting** - sort results by popularity, rating, release date, or revenue
 - **Load more** - paginated browsing with a "Load More" button
-- **Trending this week** - a horizontal scrollable strip of the top 5 trending movies of the week; click one to open its details
+- **Trending this week** - a full-width row of the top 5 trending movies of the week, edge to edge; click one to open its details
 - **Movie cards** - a poster-first card showing the title, star rating, and release year; the whole card is keyboard accessible
 - **Results count** - shows the visible range and total results, with a quick clear link during search
 - **Loading, error, and empty states** - skeleton cards while loading, a retry card when requests fail, and an empty state with a "Clear search" action
-- **My Watchlist** - save movies from cards or the details modal, with a "Clear all" action and an empty state; saved movies persist in this browser
+- **My Watchlist** - save movies from cards or the details modal, with a "Clear all" action, a saved-count header, and an empty state; saved movies persist in this browser
+- **Dark theme** - toggle between light and dark in the app bar; the choice is saved in this browser and otherwise follows your system preference
 - **Where to Watch** - see streaming, free, rental, and purchase providers by region, with a link to viewing options
 - **Trailer modal** - click any movie to open a modal with:
   - Backdrop image with a "Play trailer" button that embeds the official YouTube trailer on click (no autoplay)
