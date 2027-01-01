@@ -95,24 +95,19 @@
   }
 
   .hero-stage {
-    --hero-beam-a: rgba(255, 255, 255, 0.85);
-    --hero-beam-b: rgba(255, 255, 255, 0.5);
-    --hero-beam-c: rgba(255, 244, 214, 0.55);
+    --hero-beam-a: rgba(30, 58, 138, 0.38);
+    --hero-beam-b: rgba(29, 78, 216, 0.3);
+    --hero-beam-c: rgba(30, 64, 175, 0.3);
+    --hero-beam-blend: multiply;
 
     @apply relative isolate flex flex-col items-center gap-4 overflow-hidden rounded-xl px-4 py-6 sm:gap-6 sm:px-8 sm:py-8;
-    background:
-      radial-gradient(90% 70% at 50% -10%, rgba(255, 255, 255, 0.6), transparent 60%),
-      linear-gradient(180deg, #cfe3e8 0%, #e2eef1 55%, #edf5f7 100%);
   }
 
   .dark .hero-stage {
-    --hero-beam-a: rgba(94, 200, 224, 0.3);
-    --hero-beam-b: rgba(255, 255, 255, 0.16);
-    --hero-beam-c: rgba(245, 158, 11, 0.16);
-
-    background:
-      radial-gradient(90% 70% at 50% -10%, rgba(94, 200, 224, 0.22), transparent 60%),
-      linear-gradient(180deg, #0b2028 0%, #12303a 55%, #0d242c 100%);
+    --hero-beam-a: rgba(59, 130, 246, 0.32);
+    --hero-beam-b: rgba(37, 99, 235, 0.34);
+    --hero-beam-c: rgba(96, 165, 250, 0.2);
+    --hero-beam-blend: screen;
   }
 
   .hero-stage .hero-beam {
@@ -123,7 +118,7 @@
     transform-origin: 50% 0;
     clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%);
     filter: blur(12px);
-    mix-blend-mode: screen;
+    mix-blend-mode: var(--hero-beam-blend);
     pointer-events: none;
     will-change: transform;
   }
