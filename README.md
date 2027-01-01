@@ -14,13 +14,13 @@ A React application for discovering and exploring movies, powered by the [TMDB A
 - **Trending this week** - a horizontal scrollable strip of the top 5 trending movies of the week; click one to open its details
 - **Movie cards** - a poster-first card showing the title, star rating, and release year; the whole card is keyboard accessible
 - **Results count** - shows the visible range and total results, with a quick clear link during search
-- **My Watchlist** - save movies from cards or the details modal; saved movies persist in this browser
+- **My Watchlist** - save movies from cards or the details modal, with a "Clear all" action and an empty state; saved movies persist in this browser
 - **Where to Watch** - see streaming, free, rental, and purchase providers by region, with a link to viewing options
 - **Trailer modal** - click any movie to open a modal with:
-  - Embedded YouTube trailer (auto-plays when available)
-  - Fallback backdrop image if no trailer exists
-  - Runtime, genres, and overview
-  - Regional provider availability and a link to viewing options
+  - Backdrop image with a "Play trailer" button that embeds the official YouTube trailer on click (no autoplay)
+  - Runtime, genres, and overview in a single meta line
+  - Regional provider availability as logo chips, with a link to viewing options
+  - Accessible dialog: focus trap, Escape to close, focus restored on close, background scroll locked
 - **Movie reel favicon** - custom SVG favicon matching the app's color scheme
 
 ---
