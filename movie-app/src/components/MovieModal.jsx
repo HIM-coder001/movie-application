@@ -178,6 +178,7 @@ const MovieModal = ({
   const hasProviders = PROVIDER_CATEGORIES.some(
     ([category]) => providerInfo?.[category]?.length
   );
+  const isPlaying = Boolean(trailerKey && isTrailerPlaying);
 
   const metaParts = [
     movie.release_date?.split("-")[0],
@@ -242,10 +243,20 @@ const MovieModal = ({
           </div>
         ) : (
           <>
-            <div className="grid gap-6 p-4 sm:p-6 md:grid-cols-2 md:gap-8">
+            <div
+              className={
+                isPlaying
+                  ? "flex flex-col"
+                  : "grid gap-6 p-4 sm:p-6 md:grid-cols-2 md:gap-8"
+              }
+            >
               {/* Trailer / backdrop */}
-              <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-surface-muted">
-                {trailerKey && isTrailerPlaying ? (
+              <div
+                className={`relative aspect-video w-full overflow-hidden bg-surface-muted ${
+                  isPlaying ? "" : "rounded-lg"
+                }`}
+              >
+                {isPlaying ? (
                   <iframe
                     className="size-full"
                     src={`https://www.youtube.com/embed/${trailerKey}?rel=0`}
@@ -290,7 +301,11 @@ const MovieModal = ({
               </div>
 
               {/* Info */}
-              <div className="flex flex-col gap-5">
+              <div
+                className={`flex flex-col gap-5 ${
+                  isPlaying ? "p-4 sm:p-6" : ""
+                }`}
+              >
                 <div>
                   <div className="flex items-start justify-between gap-4">
                     <h2
