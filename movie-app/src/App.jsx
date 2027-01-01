@@ -67,6 +67,7 @@ const App = () => {
   const [region, setRegion] = useState(getPreferredRegion);
   const [page, setPage]                   = useState(1);
   const [totalPages, setTotalPages]       = useState(1);
+  const [totalResults, setTotalResults]   = useState(0);
 
   const closeModal = useCallback(() => setSelectedMovie(null), []);
 
@@ -178,10 +179,12 @@ const App = () => {
           setErrorMessage("No movies found. Try a different search term.");
           setMovieList([]);
           setTotalPages(1);
+          setTotalResults(0);
           return;
         }
 
         setTotalPages(Math.min(data.total_pages ?? 1, 500));
+        setTotalResults(data.total_results ?? 0);
         setPage(pageNum);
         setMovieList((prev) =>
           append ? [...prev, ...(data.results ?? [])] : data.results || []
@@ -243,38 +246,10 @@ const App = () => {
       />
 
       <div className="wrapper">
-        {/* ── Trending ── */}
-        {activeView === "discover" && !searchTerm && trendingMovies.length > 0 && (
-          <section className="trending">
-            <h2>Trending This Week</h2>
-            <ul>
-              {trendingMovies.map((movie, index) => (
-                <li key={movie.id}>
-                  <p>{index + 1}</p>
-                  <img
-                    src={
-                      movie.poster_path
-                        ? `https://image.tmdb.org/t/p/w200${movie.poster_path}`
-                        : "/no-movie.png"
-                    }
-                    alt={movie.title}
-                  />
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-
-        {/* ── Discover / Watchlist ── */}
-        <section className="all-movies">
+        {/* ── Page header ── */}
+        <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <h1>
-              {activeView === "watchlist"
-                ? "Watchlist"
-                : searchTerm
-                  ? `Results for "${searchTerm}"`
-                  : "Discover"}
-            </h1>
+            <h1>{activeView === "watchlist" ? "Watchlist" : "Discover"}</h1>
             {activeView === "discover" && !searchTerm && (
               <SortDropdown value={sortBy} onChange={handleSortChange} />
             )}
@@ -288,7 +263,43 @@ const App = () => {
               onSelect={handleGenreSelect}
             />
           )}
+        </div>
 
+        {/* ── Trending ── */}
+        {activeView === "discover" && !searchTerm && trendingMovies.length > 0 && (
+          <section className="trending">
+            <h2>Trending this week</h2>
+            <ul>
+              {trendingMovies.map((movie, index) => (
+                <li key={movie.id}>
+                  <button
+                    type="button"
+                    className="trending-item"
+                    onClick={() => setSelectedMovie(movie)}
+                  >
+                    <span className="trending-rank" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    <img
+                      className="trending-poster"
+                      src={
+                        movie.poster_path
+                          ? `https://image.tmdb.org/t/p/w200${movie.poster_path}`
+                          : "/no-movie.png"
+                      }
+                      alt={movie.title}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {/* ── Discover / Watchlist ── */}
+        <section className="all-movies">
           {activeView === "watchlist" ? (
             bookmarkedMovies.length === 0 ? (
               <p className="text-ink-secondary">
@@ -301,15 +312,12 @@ const App = () => {
             ) : (
               <ul>
                 {filteredBookmarkedMovies.map((movie) => (
-                  <li
-                    key={movie.id}
-                    onClick={() => setSelectedMovie(movie)}
-                    className="cursor-pointer"
-                  >
+                  <li key={movie.id}>
                     <MovieCard
                       movie={movie}
                       isBookmarked
                       onToggleBookmark={toggleBookmark}
+                      onSelect={setSelectedMovie}
                     />
                   </li>
                 ))}
@@ -323,19 +331,49 @@ const App = () => {
             <p className="text-danger">{errorMessage}</p>
           ) : (
             <>
+              {movieList.length > 0 && (
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-ink-secondary tabular-nums">
+                  {searchTerm ? (
+                    <>
+                      <span>
+                        Results for{" "}
+                        <span className="font-medium text-ink">
+                          &ldquo;{searchTerm}&rdquo;
+                        </span>
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>
+                        1–{movieList.length} of{" "}
+                        {totalResults.toLocaleString("en-US")}
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <button
+                        type="button"
+                        onClick={() => setSearchTerm("")}
+                        className="font-medium text-ink hover:underline"
+                      >
+                        Clear
+                      </button>
+                    </>
+                  ) : (
+                    <span>
+                      1–{movieList.length} of{" "}
+                      {totalResults.toLocaleString("en-US")} movies
+                    </span>
+                  )}
+                </div>
+              )}
+
               <ul>
                 {movieList.map((movie) => (
-                  <li
-                    key={movie.id}
-                    onClick={() => setSelectedMovie(movie)}
-                    className="cursor-pointer"
-                  >
+                  <li key={movie.id}>
                     <MovieCard
                       movie={movie}
                       isBookmarked={bookmarkedMovies.some(
                         (savedMovie) => savedMovie.id === movie.id
                       )}
                       onToggleBookmark={toggleBookmark}
+                      onSelect={setSelectedMovie}
                     />
                   </li>
                 ))}
@@ -350,11 +388,11 @@ const App = () => {
                   <button
                     onClick={handleLoadMore}
                     disabled={isLoadingMore}
-                    className="flex items-center gap-2 rounded-lg bg-primary px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+                    className="flex items-center gap-2 rounded-lg border border-line bg-surface px-6 py-2.5 text-sm font-semibold text-ink transition hover:bg-surface-muted disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {isLoadingMore ? (
                       <>
-                        <span className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                        <span className="size-4 animate-spin rounded-full border-2 border-line border-t-ink" />
                         Loading...
                       </>
                     ) : (

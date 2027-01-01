@@ -16,8 +16,6 @@
   --color-danger: #b91c1c;
 
   --font-sans: "DM Sans", system-ui, sans-serif;
-
-  --breakpoint-xs: 480px;
 }
 
 @layer base {
@@ -38,6 +36,10 @@
     @apply min-h-screen bg-page;
   }
 
+  button:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-ink;
   }
@@ -55,16 +57,24 @@
       @apply flex w-full flex-row gap-4 overflow-x-auto hide-scrollbar;
     }
 
-    & ul li {
-      @apply flex shrink-0 flex-row items-end gap-2;
+    & li {
+      @apply shrink-0;
     }
 
-    & ul li p {
-      @apply text-sm font-semibold text-ink-muted tabular-nums;
+    & .trending-item {
+      @apply flex flex-row items-end gap-1.5 rounded-lg;
     }
 
-    & ul li img {
-      @apply h-[150px] w-[100px] rounded-lg object-cover;
+    & .trending-rank {
+      @apply pb-0.5 text-xs font-semibold text-ink-muted tabular-nums;
+    }
+
+    & .trending-poster {
+      @apply aspect-[2/3] w-24 rounded-lg bg-surface-muted object-cover transition-opacity sm:w-28;
+    }
+
+    & .trending-item:hover .trending-poster {
+      @apply opacity-90;
     }
   }
 
@@ -72,35 +82,42 @@
     @apply flex flex-col gap-6;
 
     & ul {
-      @apply grid grid-cols-1 gap-5 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4;
+      @apply grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6;
     }
   }
 
   .movie-card {
-    @apply rounded-xl border border-line bg-surface p-4;
-
-    & .poster {
-      @apply relative;
-    }
+    @apply relative;
 
     & .poster-image {
-      @apply h-auto w-full rounded-lg;
+      @apply aspect-[2/3] w-full rounded-lg bg-surface-muted object-cover transition-opacity;
     }
 
     & .bookmark-button {
-      @apply absolute top-3 right-3 flex size-9 items-center justify-center rounded-full border border-line bg-white/90 text-ink transition hover:bg-white;
+      @apply absolute top-2 right-2 flex size-8 items-center justify-center rounded-full border border-line bg-white/90 text-ink opacity-0 transition hover:bg-white;
 
       & svg {
-        @apply size-5;
+        @apply size-4;
       }
     }
 
+    &:hover .poster-image,
+    &:focus-within .poster-image {
+      @apply opacity-90;
+    }
+
+    &:hover .bookmark-button,
+    &:focus-within .bookmark-button,
+    & .bookmark-button[aria-pressed="true"] {
+      @apply opacity-100;
+    }
+
     & h3 {
-      @apply mt-3 text-sm font-medium text-ink line-clamp-1;
+      @apply mt-2.5 text-sm font-medium text-ink line-clamp-1;
     }
 
     & .content {
-      @apply mt-1.5 flex flex-row flex-wrap items-center gap-2;
+      @apply mt-1 flex flex-row flex-wrap items-center gap-1.5;
     }
 
     & .rating {
@@ -108,21 +125,26 @@
     }
 
     & .rating img {
-      @apply size-4 object-contain;
+      @apply size-3.5 object-contain;
     }
 
     & .rating p {
-      @apply text-sm font-semibold text-ink tabular-nums;
+      @apply text-[13px] font-semibold text-ink tabular-nums;
     }
 
     & .content span {
-      @apply text-sm text-ink-muted;
+      @apply text-[13px] text-ink-muted;
     }
 
-    & .content .lang,
     & .content .year {
       @apply text-[13px] font-normal text-ink-secondary tabular-nums;
     }
+  }
+}
+
+@media (hover: none) {
+  .movie-card .bookmark-button {
+    opacity: 1;
   }
 }
 
