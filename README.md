@@ -93,8 +93,7 @@ movie-app/
 │   ├── hero.png              # Hero backdrop poster collage
 │   ├── logo.png              # Sinema app icon
 │   ├── no-movie.png          # Fallback poster image
-│   ├── star.svg              # Star icon for ratings
-│   └── search.svg            # Search icon
+│   └── star.svg              # Star icon for ratings
 ├── src/
 │   ├── components/
 │   │   ├── AppBar.jsx        # Top bar: wordmark, search, watchlist nav
