@@ -19,7 +19,7 @@ Sinema (Swahili for *cinema*) is a React application for discovering and explori
 - **Dark theme** - toggle between light and dark in the app bar; the choice is saved in this browser and otherwise follows your system preference
 - **Where to Watch** - see streaming, free, rental, and purchase providers by region, with a link to viewing options
 - **Trailer modal** - click any movie to open a modal with:
-  - Backdrop image with a "Play trailer" button that embeds the official YouTube trailer on click (no autoplay)
+  - Backdrop image with a "Play trailer" button that expands the official YouTube trailer to the full modal width on click (no autoplay), with the details flowing below
   - Runtime, genres, and overview in a single meta line
   - Regional provider availability as logo chips, with a link to viewing options
   - Accessible dialog: focus trap, Escape to close, focus restored on close, background scroll locked
